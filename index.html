@@ -1,0 +1,2226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algebra3</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+:root{--es:#00a083;--li:#afcb37;--tu:#00a4b7;--gr:#3b3b3d;--esL:#e2f4f0;--liL:#f2f7d9;--tuL:#dff3f6;--bg:#f5f8f8;--line:#cfdcdc}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--gr);background:var(--bg);line-height:1.4;font-size:1rem}
+header{background:var(--gr);color:#fff;padding:8px 16px;border-bottom:6px solid var(--es);border-image:linear-gradient(90deg,#00a083,#afcb37,#00a4b7) 1}
+header h1{margin:0;font-size:1.3rem}
+.hd{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.hr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.95rem}
+main{max-width:1280px;margin:0 auto;padding:10px 14px 30px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;box-shadow:0 1px 3px rgba(59,59,61,.08)}
+button{font:inherit;font-weight:700;cursor:pointer;border:2px solid var(--gr);border-radius:9px;padding:7px 14px;background:var(--li);color:var(--gr)}
+button:hover:not(:disabled){box-shadow:0 0 0 3px var(--tu)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tok:focus-visible{outline:3px solid var(--tu);outline-offset:2px}
+button.ghost{background:#fff;border-color:var(--es)}
+button.light{background:transparent;color:#fff;border:2px solid #fff;padding:5px 10px}
+button.lang{background:#fff;color:var(--gr);border:2px solid var(--li);padding:6px 12px}
+input[type=text],input[type=number],select,textarea{font:inherit;color:var(--gr);background:#fff;border:2px solid var(--tu);border-radius:8px;padding:7px 10px;min-width:0}
+textarea{width:100%;resize:vertical}
+input:disabled,textarea:disabled{background:#eef2f2}
+input[type=checkbox]{width:1.15em;height:1.15em;accent-color:var(--es)}
+input[type=range]{accent-color:var(--es);width:130px;min-width:110px}
+label{font-weight:600}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.tab{background:#fff;color:var(--gr);border:2px solid var(--tu);font-size:.95rem;padding:6px 10px}
+.tab.on{background:var(--gr);color:#fff;border-color:var(--gr);box-shadow:inset 0 -6px 0 var(--li)}
+.toolbar{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center}
+.toolbar label{display:flex;gap:6px;align-items:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row.col{display:block}
+.row input[type=text]{flex:1;min-width:10em;font-size:1.1rem}
+.mission{background:var(--tuL);border:1px solid var(--tu);border-left:8px solid var(--tu);font-weight:600}
+.exgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px;align-items:start}
+.exgrid.one{grid-template-columns:1fr;max-width:860px;margin:0 auto}
+.ex{margin:0}
+.exn{margin:0 0 4px;font-size:1.05rem}
+.ex.locked{background:#fafcfc}
+.stage{background:#fff;border:2px solid var(--tuL);border-radius:14px;padding:4px;margin:6px 0}
+.stage svg{width:100%;height:auto;max-height:62vh;display:block}
+.stage svg.edit .item{cursor:grab}
+.stage svg .hl{filter:drop-shadow(0 0 5px #afcb37)}
+.stage svg .hl rect,.stage svg .hl ellipse{stroke:#afcb37;stroke-width:5}
+.stage svg .gh{opacity:.38;pointer-events:none}
+.stage svg .gh rect,.stage svg .gh ellipse{stroke-dasharray:5 4}
+.sr{position:absolute;left:-9999px}
+.fb{border-radius:10px;padding:8px 12px;margin:8px 0;font-weight:600;border:2px solid var(--gr);background:#fff}
+.fb.ok{background:var(--esL);border-color:var(--es)}
+.fb.warn{background:var(--liL);border-color:var(--li)}
+.fb.bad{background:#fff;border-color:var(--gr);border-left-width:9px}
+.fb.q{background:var(--tuL);border-color:var(--tu)}
+.shelf{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.tok{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 10px;border:2px dashed var(--tu);border-radius:10px;background:#fff;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none;font-size:.85rem;font-weight:600}
+.tok:hover{background:var(--tuL)}
+.ex.locked .tok{pointer-events:none;opacity:.5}
+.wwrap{display:flex;gap:8px;align-items:center;font-size:.9rem;font-weight:600;background:var(--liL);border:1px solid var(--li);border-radius:10px;padding:4px 10px}
+.wval{font-weight:800;font-size:1.1rem;min-width:1.6em;text-align:center}
+.target{margin:2px 0}
+.eqbig{font-size:1.2rem;font-weight:700;line-height:1.9;font-variant-numeric:tabular-nums}
+.solview{background:var(--liL);border:1px solid var(--li);border-radius:10px;padding:6px 10px;margin-top:8px}
+mark.chg{background:var(--li);color:var(--gr);padding:0 5px;border-radius:5px;font-weight:800}
+.opx{background:var(--tuL);border:2px solid var(--tu);border-radius:7px;padding:0 6px;font-weight:800;white-space:nowrap}
+.arr{color:var(--es);font-weight:800}
+.log{background:#fff;border:1px solid var(--line);border-radius:10px;padding:2px 10px;margin-top:6px;max-height:300px;overflow:auto}
+.step{padding:6px 0;border-bottom:1px dashed var(--line)}
+.step:last-child{border-bottom:0}
+.stepT{font-weight:600}
+.stepE{margin-top:2px;font-size:1.08rem;line-height:1.9;font-variant-numeric:tabular-nums}
+.linedesc{font-size:.9rem;font-weight:600;color:#5a5a5c}
+.goal{background:var(--esL);border:1px solid var(--es);border-radius:9px;padding:4px 10px;display:inline-block;font-size:.92rem;font-weight:600;margin:4px 0}
+.vrow{background:var(--esL);border:1px solid var(--es);border-radius:10px;padding:6px 10px}
+.vrow input{width:6em;font-size:1.1rem}
+.sendbox{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.sendbox button{font-size:1.15rem;padding:10px 26px}
+.sendbox .fb{margin:0}
+.rstat{background:var(--esL);border:1px solid var(--es);border-radius:10px;padding:8px 12px;margin:8px 0;line-height:1.6}
+.rq{display:flex;flex-direction:column;gap:4px;flex:1;min-width:14em}
+.ghostobj{position:fixed;z-index:50;pointer-events:none;opacity:.92;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 6px rgba(0,0,0,.35))}
+.dz{fill:rgba(175,203,55,.2);stroke:#00a083;stroke-width:3;stroke-dasharray:8 6;pointer-events:none}
+body.dragging,body.dragging *{cursor:grabbing!important}
+#syncbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px;padding-top:5px;border-top:1px solid rgba(255,255,255,.35);font-size:.9rem}
+#login{max-width:620px;margin:18px auto}
+#login h2{margin:.1em 0 .3em}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:10px 0}
+.fgrid label{display:flex;flex-direction:column;gap:3px}
+.fgrid input,.fgrid select{font-size:1.1rem;width:100%}
+.mailrow{display:flex;align-items:center;gap:6px}
+.mailrow input{flex:1}
+.dom{font-weight:700;white-space:nowrap}
+.priv{background:var(--tuL);border:1px solid var(--tu);border-radius:8px;padding:8px 12px;font-size:.93rem;margin:8px 0}
+.chkrow{display:flex;gap:8px;align-items:center;margin:8px 0}
+#lgGo{font-size:1.1rem;padding:10px 24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.sub{margin:.1em 0 .6em;font-size:1.05rem;font-weight:600;color:#5a5a5c}
+.katex{font-size:1.06em}
+.frac{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;vertical-align:middle;text-align:center;font-size:.9em;line-height:1.12;margin:-.15em .22em}
+.frac .fn{border-bottom:2px solid currentColor;padding:0 .28em .08em;width:100%}
+.frac .fd{padding:.08em .28em 0;width:100%}
+.wex{border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;background:#fff}
+.wex h3{margin:.1em 0 .35em;font-size:1.06rem}
+.wex .idea{background:var(--tuL);border-left:7px solid var(--tu);border-radius:8px;padding:6px 10px;margin:6px 0;font-weight:600}
+.wex .ok{background:var(--esL);border:1px solid var(--es);border-radius:8px;padding:5px 10px;display:inline-block;margin-top:4px;font-weight:600}
+.wtab{border-collapse:collapse;margin:8px 0 4px;font-size:1.14rem}
+.wtab td{padding:5px 2px;vertical-align:middle;line-height:1.9}
+.wtab td.eqc{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wtab td.eqs{text-align:center;padding:0 7px}
+.wtab td.eqr{text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wtab td.opc{text-align:left;padding-left:16px}
+.tok input{width:3.3em;font-size:.95rem;padding:2px 4px;text-align:center;border-width:2px;margin-top:2px}
+.tok{cursor:default}
+.tok .grab{cursor:grab}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px;margin:6px 0}
+.cmp>div{border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.cmp h4{margin:.1em 0 .3em;font-size:.95rem;text-transform:uppercase;letter-spacing:.03em;color:#5a5a5c}
+.cmp .bal0{background:var(--tuL)}
+.cmp .sho{background:var(--liL)}
+.rule{background:var(--esL);border:1px solid var(--es);border-radius:9px;padding:6px 10px;margin:6px 0;font-weight:600}
+.mv{background:var(--li);border-radius:5px;padding:0 5px;font-weight:800}
+.wbit{border-top:1px dashed var(--line);padding:7px 0}
+.wbit:first-of-type{border-top:0}
+.wbq{font-weight:600;margin-bottom:3px}
+.wbin{min-width:12em;flex:1}
+.wbsec h3{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wbit.sent{background:#fbfdfc}
+#pdfBtn{background:#fff;color:var(--gr);border:2px solid var(--li);padding:6px 12px;font-size:.92rem}
+#landing{max-width:920px;margin:28px auto;text-align:center}
+.algebra-banner{--c-emerald:#00a083;--c-lime:#afcb37;--c-cyan:#00a4b7;--c-dark:#3b3b3d;position:relative;width:100%;max-width:920px;aspect-ratio:920/300;margin:0 auto;background:#fff;border:2px solid rgba(59,59,61,.15);border-radius:24px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Nimbus Sans","Helvetica Neue",Arial,sans-serif;font-weight:700;user-select:none;overflow:hidden}
+.algebra-word{display:flex;align-items:baseline;justify-content:center;gap:.06em;font-size:clamp(2.4rem,11vw,7.6rem);line-height:1;letter-spacing:.02em;margin-bottom:14px;animation:color-shift 4s ease-in-out infinite}
+.char-stack{display:inline-grid;place-items:center}
+.char-stack>span{grid-area:1/1;text-align:center}
+.layer-es{color:var(--c-emerald);animation:fade-es 4s ease-in-out infinite}
+.layer-eu{color:var(--c-cyan);animation:fade-eu 4s ease-in-out infinite}
+.progress-track{position:absolute;bottom:9%;width:26%;min-width:130px;max-width:240px;height:6px;background:rgba(59,59,61,.14);border-radius:999px;overflow:hidden}
+.progress-pill{width:53%;height:100%;border-radius:999px;animation:pill-slide 4s ease-in-out infinite}
+@keyframes color-shift{0%,34%,100%{color:var(--c-emerald)}50%,84%{color:var(--c-cyan)}}
+@keyframes fade-es{0%,34%,100%{opacity:1;z-index:2}50%,84%{opacity:.24;z-index:1}}
+@keyframes fade-eu{0%,34%,100%{opacity:.24;z-index:1}50%,84%{opacity:1;z-index:2}}
+@keyframes pill-slide{0%,34%,100%{transform:translateX(0%);background-color:var(--c-emerald)}42%,92%{background-color:var(--c-lime)}50%,84%{transform:translateX(88.6%);background-color:var(--c-cyan)}}
+.landbtns{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:26px 0 12px}
+.landbtns button{font-size:1.5rem;padding:16px 38px;border-radius:16px;min-width:220px;border:3px solid var(--gr)}
+#goEs{background:var(--es);color:#fff}
+#goEu{background:var(--tu);color:#fff}
+.landbtns button:hover{box-shadow:0 0 0 5px var(--li)}
+@media (prefers-reduced-motion:reduce){.layer-eu{display:none}.algebra-word,.layer-es,.progress-pill{animation:none!important}}
+</style>
+</head>
+<body>
+<header id="hdr" hidden>
+  <div class="hd">
+    <h1><span data-i18n="title"></span></h1>
+    <div class="hr">
+      <button id="pdfBtn" type="button" data-i18n="pdf_btn" hidden></button>
+      <button id="langBtn" type="button" class="lang"></button>
+      <span id="who" hidden></span>
+      <button id="logout" type="button" class="light" hidden data-i18n="btn_logout"></button>
+    </div>
+  </div>
+  <div id="syncbar" hidden>
+    <span id="syncTxt" aria-live="polite"></span>
+    <button id="retry" type="button" class="light" hidden data-i18n="btn_retry"></button>
+  </div>
+</header>
+<main>
+  <section id="landing" aria-label="ALGEBRA">
+    <div class="algebra-banner" role="img" aria-label="ALGEBRA / ALJEBRA">
+      <div class="algebra-word" aria-hidden="true">
+        <span class="char-stack"><span>A</span><span class="layer-es">&Aacute;</span></span>
+        <span>L</span>
+        <span class="char-stack"><span class="layer-es">G</span><span class="layer-eu">J</span></span>
+        <span>E</span><span>B</span><span>R</span><span>A</span>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div class="progress-pill"></div></div>
+    </div>
+    <div class="landbtns">
+      <button id="goEs" type="button" lang="es">Castellano</button>
+      <button id="goEu" type="button" lang="eu">Euskara</button>
+    </div>
+  </section>
+  <section class="card" id="login" hidden>
+    <h2 data-i18n="lg_title"></h2>
+    <form id="lgForm" novalidate>
+      <div class="fgrid">
+        <label><span data-i18n="f_grp"></span><select id="lgGrp"></select></label>
+        <label><span data-i18n="f_alum"></span><select id="lgAlum"></select></label>
+        <label><span data-i18n="f_mail"></span>
+          <span class="mailrow"><input id="lgMail" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="nombre.apellido"><span class="dom" id="lgDom"></span></span>
+        </label>
+      </div>
+      <div class="priv" id="privBox" hidden></div>
+      <label class="chkrow" id="lgChkRow"><input type="checkbox" id="lgChk"> <span data-i18n="priv_chk"></span></label>
+      <div class="fb bad" id="lgErr" role="alert" hidden></div>
+      <button type="submit" id="lgGo" data-i18n="btn_start"></button>
+    </form>
+  </section>
+  <div id="app" hidden>
+    <div class="tabs" id="tabs"></div>
+    <div id="panes"></div>
+  </div>
+</main>
+<script>
+/* ============================================================
+   CONFIGURACION (la rellena el profesorado antes de repartir)
+   ENDPOINT vacio = modo practica: no se envia nada.
+   ============================================================ */
+const CONFIG={
+  ENDPOINT:"",
+  TOKEN:"mates3eso2026",
+  CORREO:"@educacion.navarra.es",
+  LOGIN:false
+};
+const GRUPOS={es:['3\u00baC','3\u00baD'],eu:['3\u00baC','3\u00baD']};
+/* Listas de aula: ['Apellidos','Nombre'] o ['Apellidos','Nombre','identificador-real'] */
+const ROSTER={
+'3\u00baC':[['Aghmir Aghmir','Tasnim'],['Alvarado Silva','Fernanda Nicol'],['Aranega Martinez','Elia'],['Bel Lahcen Alami','Sami'],['Bellahsen Sabiq','Niama'],['Benchohra Hajiou','Adam'],['Bermudez Caicedo','Jacobo'],['Chobanov Chobanov','Aleksandar'],['Curt','Marius'],['Djuma Kale','Nathan'],['Dos Santos Correia','Cristian'],['Gonzalez Alonso','Daniela'],['Jaramillo S\u00e1nchez','Alejandro'],['Luzuriaga Flores','Aitor'],['Maazouz Hichami','Janatt'],['Mu\u00f1oz Puertas','Irene'],['Naudo Adot','Yeray'],['Oviedo Lopez','Victoria Ysabel'],['Perez Santos','Ivan'],['Perez Vettore','Lucas'],['Ramirez de Almeida','Sebastian Andres'],['Rangel Rangel','Sebastian Alonso'],['Rivero Jimenez','Mar\u00eda Ventura'],['Udriste','Kevin Patrick'],['Velasco Guti\u00e9rrez','Ana Gabriela'],['Villalobos Gaston','Miren'],['Villamarin Soto','Alicia']],
+'3\u00baD':[['Badea','Claudia Raluca'],['Baena Go\u00f1i','Estrella'],['Bermejo Sola','Aitor'],['Donges Rada','Mar\u00eda'],['El Hajjaji Raiss','Sara'],['Er Rachedy Er Rachedy','Salman'],['Fernandez Guzman','Marlene Delvalle'],['Hidalgo Espinosa','Emmanuel'],['Jim\u00e9nez M\u00e9ndez','Juan Manuel'],['Legal Oca\u00f1a','Adrian'],['Lezoul','Abdelkader'],['Miranda Ancizar','Chloe'],['Monzon','Benjamin'],['Navarro Ligieza','Carlos'],['Ortega Gaona','Sergio'],['Perez Carrion','Daniel'],['Posada Segovia','David Santiago'],['Regalo Cerezo','Ana'],['Rodriguez Shyshova','Unai'],['S\u00e1nchez Ceresa','Mauricio Alejandro'],['Vallina Rodriguez','Alba'],['Zaman Aziz','Mohammad Ahsan'],['Zhou','Boyu'],['Zhou','Jing Rui']]};
+const I18N={
+es:{
+title:"Algebra3",
+lang_btn:"Euskara",lang_title:"Cambiar a euskera",
+lg_title:"\u00bfQui\u00e9n eres?",
+f_grp:"Grupo",grp_ph:"Elige tu grupo",
+f_alum:"Alumno/a",alum_ph:"Elige tu nombre en la lista",v_alum:"Elige tu nombre en la lista.",
+f_mail:"Correo (lo de delante de la arroba)",v_mail:"Escribe tu correo sin la arroba ni espacios.",
+pdf_btn:"\ud83d\udcc4 Mis respuestas (PDF)",pdf_title:"Mis respuestas",pdf_hint:"En la ventana de impresi\u00f3n elige <b>Guardar como PDF</b>.",
+pdf_date:"Fecha",pdf_q:"Enunciado",pdf_a:"Tu respuesta",pdf_r:"Resultado",pdf_none:"sin responder",
+pdf_ok:"correcto",pdf_bad:"incorrecto",pdf_eq:"equivalente",pdf_empty:"Todav\u00eda no has enviado ninguna respuesta.",
+wb_send:"Enviar respuesta",wb_sent:"Respuesta enviada.",wb_lock:"Ya has enviado esta respuesta.",
+priv:"<b>Qu\u00e9 se env\u00eda:</b> tu nombre, apellido y grupo, y lo que haces en la balanza (ecuaciones que escribes, comprobaciones y retos que resuelves).<br><b>Para qu\u00e9:</b> para que tu profesor o profesora vea c\u00f3mo trabajas y pueda ayudarte.<br><b>Qu\u00e9 no se env\u00eda:</b> nada m\u00e1s de tu dispositivo.",
+priv_chk:"He le\u00eddo esta informaci\u00f3n",btn_start:"Empezar",
+v_grp:"Elige tu grupo.",v_chk:"Marca que has le\u00eddo la informaci\u00f3n.",
+who:"\ud83d\udc64 {0}, {1} \u00b7 {2}",btn_logout:"Cerrar sesi\u00f3n",
+s_sending:"\u23f3 Enviando\u2026",s_ok:"\u2714 Enviado a tu profesor/a",s_unconf:"\u2714 Enviado (sin confirmaci\u00f3n)",
+s_pending:"\u26a0 {0} sin enviar",s_rej:"\u26a0 El env\u00edo fue rechazado. Avisa a tu profesor/a.",btn_retry:"Reintentar",
+t_r1:"1. Reto 1",s_r1:"los gigas del verano",
+t_r2:"2. Reto 2",s_r2:"abono o tarjeta",
+t1:"3. Traduce",s1:"de la balanza a la ecuaci\u00f3n",
+t2:"4. Construye",s2:"de la ecuaci\u00f3n a la balanza",
+t3:"5. Resuelve",s3:"\u00bfqu\u00e9 hay dentro de cada saco?",
+t4:"6. Papel y boli",s4:"cuatro ejemplos resueltos con el m\u00e9todo de la balanza",
+t5:"7. El atajo",s5:"de la balanza a la regla de toda la vida",
+t6:"9. Pr\u00e1ctica libre",s6:"elige la actividad y pulsa Nuevo ejercicio",
+t_wb:"8. Problemas",s_wb:"de las palabras a la ecuaci\u00f3n de primer grado",
+m_wb:"Lee cada problema, pl\u00e1ntealo con una ecuaci\u00f3n de primer grado y res\u00faelvelo en tu cuaderno. Escribe aqu\u00ed el resultado y env\u00edalo: entonces ver\u00e1s la soluci\u00f3n.",
+wb_tip:"Escribe solo los <b>n\u00fameros</b> del resultado, separados por <b>espacios</b>: <b>36 51</b>, <b>\u00b15</b>, <b>1/2</b>, <b>2,4</b>. Si la ecuaci\u00f3n no tiene soluci\u00f3n, escr\u00edbelo con palabras.",
+wb_ph:"resultado (solo n\u00fameros)",wb_phn:"\u00bftiene soluci\u00f3n? expl\u00edcalo",
+wb_ok:"\u2714 \u00a1Correcto!",wb_bad:"\u2718 No es correcto. Revisa el planteamiento y vuelve a intentarlo.",
+wb_empty:"Escribe primero tu resultado.",wb_sol:"Soluci\u00f3n:",wb_none:"No tiene soluci\u00f3n real (\u0394 &lt; 0).",
+wb_prog:"\u2714 {0}/{1}",
+sh_intro:"En la balanza siempre hacemos lo mismo en los dos platos. Si te fijas en el resultado, parece que el n\u00famero \u00absalta\u00bb al otro lado cambiando de signo. Es el mismo movimiento, contado en corto.",
+sh_bal:"Con la balanza",sh_sho:"El atajo",sh_why:"\u00bfPor qu\u00e9?",
+sh_t1:"Lo que est\u00e1 sumando pasa restando",
+sh_t2:"Lo que est\u00e1 restando pasa sumando",
+sh_t3:"Lo que est\u00e1 multiplicando pasa dividiendo",
+sh_t4:"Lo que est\u00e1 dividiendo pasa multiplicando",
+sh_r1:"El <b>+ 11</b> del primer miembro aparece como <b>\u2212 11</b> en el segundo.",
+sh_r2:"El <b>\u2212 7</b> del primer miembro aparece como <b>+ 7</b> en el segundo.",
+sh_r3:"El <b>\u00b7 4</b> que acompa\u00f1a a la x aparece <b>dividiendo</b> en el segundo miembro.",
+sh_r4:"El <b>\u00f7 5</b> que afecta a la x aparece <b>multiplicando</b> en el segundo miembro.",
+sh_w1:"Quitar 11 pesas de los dos platos deja el plato izquierdo con la caja sola y el derecho con 11 pesas menos.",
+sh_w2:"A\u00f1adir 7 pesas a los dos platos deja la caja sola a la izquierda y 7 pesas m\u00e1s a la derecha.",
+sh_w3:"Si reparto los dos platos en 4 grupos iguales, a la izquierda queda 1 caja y a la derecha la cuarta parte.",
+sh_w4:"Si quintuplico los dos platos, a la izquierda se completa la caja y a la derecha hay cinco veces m\u00e1s.",
+sh_warn:"El atajo solo vale si haces lo mismo en los dos miembros. Si dudas, vuelve a la balanza: nunca falla.",
+pb_intro:"Mira c\u00f3mo se resuelve cada ecuaci\u00f3n paso a paso. F\u00edjate en que todo lo que se hace en un miembro se hace tambi\u00e9n en el otro: as\u00ed la balanza sigue equilibrada.",
+pb_t1:"Sumar lo mismo en los dos miembros",pb_t2:"Restar lo mismo en los dos miembros",
+pb_t3:"Multiplicar los dos miembros",pb_t4:"Dividir los dos miembros",
+pb_i1:"En el plato izquierdo hay la caja x y 7 globos. Para dejar sola la caja, <b>a\u00f1ado 7 pesas a cada plato</b>.",
+pb_i2:"En el plato izquierdo hay la caja x y 11 pesas. Quiero dejar sola la caja \u2192 <b>quito 11 pesas de cada plato</b>.",
+pb_i3:"En el plato izquierdo solo hay <i>un quinto</i> de la caja. <b>Multiplico los dos platos por 5</b> para tener la caja completa.",
+pb_i4:"Hay 4 cajas iguales en un plato. Si <b>divido cada plato entre 4</b>, me queda 1 caja.",
+pb_opadd:"sumo {0} a los dos miembros",pb_opsub:"resto {0} a los dos miembros",
+pb_opmul:"multiplico los dos miembros por {0}",pb_opdiv:"divido los dos miembros entre {0}",
+pb_ch:"Comprobaci\u00f3n:",
+pb_tip:"Para escribir una fracci\u00f3n usa la barra: <b>x/5</b>, <b>(x+2)/3</b>. En pantalla se ver\u00e1 como fracci\u00f3n, con el denominador debajo.",
+ac1:"Traduce",ac2:"Construye",ac3:"Resuelve con objetos",ac4:"Papel y boli (resolver escribiendo)",act:"Actividad",
+lvl:"Nivel",lv1:"1 \u00b7 quitar lo que sobra",lv2:"2 \u00b7 repartir o duplicar los platos",lv3:"3 \u00b7 dos movimientos",lv4:"4 \u00b7 sacos en los dos platos",
+sol:"Dentro del saco",so_mix:"Mezcla: pesas, globos o vac\u00edo",so_pos:"Solo pesas",so_zero:"Vac\u00edo",so_neg:"Solo globos",
+btn_new:"\ud83c\udfb2 Nuevo ejercicio",
+m1:"Mira cada balanza y escribe con s\u00edmbolos lo que ves.",
+m2:"Construye cada balanza arrastrando sacos, pesas y globos hasta los platillos.",
+m3:"Averigua qu\u00e9 hay dentro de cada saco. Arrastra un objeto a la balanza: se a\u00f1ade en los dos platillos. Para quitarlo, arr\u00e1stralo fuera. Puedes cambiar el peso de las pesas y los globos.",
+m4:"Resuelve cada ecuaci\u00f3n escribiendo las l\u00edneas, como en la balanza: lo que haces en un miembro, hazlo tambi\u00e9n en el otro.",
+ex_n:"Ejercicio {0}",ex_sol:"Soluci\u00f3n:",
+q1_lbl:"Ecuaci\u00f3n de la balanza",q1_ph:"por ejemplo: 2x + 3 = 11",btn_check:"Comprobar",
+btn_clr:"Vaciar los platillos",btn_undo:"\u21a9 Deshacer",btn_reset:"\u27f2 Empezar de nuevo",
+btn_send:"Enviar respuestas",
+send_missing:"Te faltan por terminar: {0}. Pulsa otra vez para enviar igualmente.",
+send_ok:"\u2714 Respuestas enviadas",send_practice:"Modo pr\u00e1ctica: no se ha enviado nada.",
+send_fail:"No se ha podido enviar. Vuelve a pulsar o avisa a tu profesor/a.",
+shelf:"Almac\u00e9n:",w_lbl:"Peso de pesas y globos:",w_hint:"Cambia el n\u00famero de la casilla y el objeto cambia de valor.",
+tk_b:"saco x",tk_nb:"saco \u2212x",tk_u:"pesa",tk_g:"globo",
+n_b:"saco (x)",n_nb:"saco negativo (\u2212x)",n_u:"pesa de {0}",n_g:"globo de \u2212{0}",
+o_b:"1 saco (x)",o_nb:"1 saco negativo (\u2212x)",o_u:"1 pesa de {0}",o_g:"1 globo de \u2212{0}",
+nb1:"saco",nbN:"sacos",nnb1:"saco negativo",nnbN:"sacos negativos",nu1:"pesa",nuN:"pesas",ng1:"globo",ngN:"globos",
+aria_L:"Platillo izquierdo",aria_R:"Platillo derecho",empty:"vac\u00edo",a_w:"peso {0}",
+l_init:"Situaci\u00f3n inicial",l_rm:"Quitamos {0} de cada platillo",l_add:"A\u00f1adimos {0} a cada platillo",
+f1_noletter:"Tu ecuaci\u00f3n no tiene ninguna letra. \u00bfC\u00f3mo representas lo que hay dentro de los sacos?",
+f1_ok:"\u00a1Eso es! Has traducido la balanza.",
+f1_equiv:"Esa ecuaci\u00f3n tiene la misma soluci\u00f3n que la balanza, pero no describe lo que hay en los platillos. \u00bfQu\u00e9 hay exactamente en cada uno?",
+dg1_L1:"Tu primer miembro encaja con el platillo izquierdo. Mira el derecho: \u00bfcu\u00e1ntos sacos y cu\u00e1nto peso hay?",
+dg1_R1:"Tu segundo miembro encaja con el platillo derecho. Mira el izquierdo: \u00bfcu\u00e1ntos sacos y cu\u00e1nto peso hay?",
+dg1_L2:"Tu primer miembro encaja con el platillo derecho. \u00bfQu\u00e9 hay en el otro platillo?",
+dg1_R2:"Tu segundo miembro encaja con el platillo izquierdo. \u00bfQu\u00e9 hay en el otro platillo?",
+dg1_N:"Tu ecuaci\u00f3n no coincide con la balanza. \u00bfCu\u00e1ntos sacos y cu\u00e1nto peso hay en cada platillo? \u00bfAparece cada cantidad en tu ecuaci\u00f3n?",
+dg2_L:"Tu platillo izquierdo coincide con la ecuaci\u00f3n. \u00bfY el derecho? \u00bfCu\u00e1ntos sacos y cu\u00e1nto peso lleva en la ecuaci\u00f3n?",
+dg2_R:"Tu platillo derecho coincide con la ecuaci\u00f3n. \u00bfY el izquierdo? \u00bfCu\u00e1ntos sacos y cu\u00e1nto peso lleva en la ecuaci\u00f3n?",
+dg2_N:"Tu balanza no coincide con la ecuaci\u00f3n. \u00bfQu\u00e9 n\u00famero acompa\u00f1a a la x en cada lado? \u00bfQu\u00e9 n\u00famero va solo?",
+e_num:"No entiendo el n\u00famero \u00ab{0}\u00bb.",e_pow:"Aqu\u00ed solo hay primer grado: sin potencias.",e_sym:"No entiendo el s\u00edmbolo \u00ab{0}\u00bb.",
+e_empty:"Falta escribir uno de los dos lados de la ecuaci\u00f3n.",e_mulvar:"Aqu\u00ed solo hay primer grado: no multipliques letra por letra.",
+e_divvar:"No se puede dividir entre una letra en este nivel.",e_div0:"No se puede dividir entre 0.",
+e_end:"Parece que falta algo al final de la expresi\u00f3n.",e_paren:"Falta cerrar un par\u00e9ntesis.",e_pos:"No entiendo \u00ab{0}\u00bb en esa posici\u00f3n.",
+e_noeq:"Una ecuaci\u00f3n necesita el signo = entre los dos platillos.",e_twoeq:"Solo puede haber un signo =.",e_onevar:"Usa una sola letra para la cantidad desconocida.",
+f2_empty:"Los platillos est\u00e1n vac\u00edos. \u00bfQu\u00e9 dice la ecuaci\u00f3n que hay que poner en cada uno?",
+f2_ok:"\u00a1Balanza equilibrada y fiel a la ecuaci\u00f3n!",
+f2_swap:"Has puesto los platillos al rev\u00e9s, pero la ecuaci\u00f3n es la misma. \u00bfPor qu\u00e9 da igual?",
+f2_equiv:"La balanza se equilibra, pero no es la de la ecuaci\u00f3n: tiene la misma soluci\u00f3n, no los mismos platillos. \u00bfQu\u00e9 lleva cada platillo en la ecuaci\u00f3n? \u00bfY en tu balanza?",
+note:"Una pesa y un globo en el mismo platillo se compensan. \u00bfQu\u00e9 queda ahora en ese platillo?",
+maxb:"Ese platillo ya tiene 8 sacos, el m\u00e1ximo.",maxu:"En ese platillo no cabe m\u00e1s peso.",maxg:"En ese platillo no caben m\u00e1s globos.",
+drag_hint:"Arrastra este objeto hasta uno de los platillos.",
+er_u:"En los dos platillos no hay una pesa de {0} que quitar. \u00bfQu\u00e9 otra cosa puedes hacer en los dos platillos?",
+er_g:"En los dos platillos no hay un globo de \u2212{0} que quitar. \u00bfQu\u00e9 otra cosa puedes hacer en los dos platillos?",
+er_b:"No hay un saco x en los dos platillos. \u00bfQu\u00e9 platillo tiene menos?",
+er_nb:"No hay un saco \u2212x en los dos platillos. \u00bfQu\u00e9 podr\u00edas a\u00f1adir en los dos?",
+er_b8:"Cada platillo admite hasta 8 sacos.",
+solved:"\u00a1El saco est\u00e1 solo! \u00bfQu\u00e9 lleva dentro?",
+solved_neg:"Tienes un saco \u2212x solo. \u00bfCu\u00e1nto vale entonces x?",
+vf_pre:"Cada saco contiene",vf_post:"(+ pesas \u00b7 \u2212 globos)",
+v_num:"Escribe un n\u00famero.",v_txt:"{0}: platillo izquierdo = {1}, platillo derecho = {2}. ",
+v_ok:"\u00a1Se equilibra!",v_bad:"No se equilibra. \u00bfQu\u00e9 platillo pesa m\u00e1s? \u00bfQu\u00e9 ha podido pasar en tus pasos?",
+cont_pos:"Con {0} en cada saco",cont_neg:"Con {0} en cada saco",cont_zero:"Con el saco vac\u00edo",cont_frac:"Con x = {0}",
+esc_goal:"Objetivo: dejar la x sola en un miembro. Primero sumo o resto; despu\u00e9s multiplico o divido.",
+esc_next:"Escribe la l\u00ednea siguiente:",esc_ph:"por ejemplo: x + 11 \u2212 11 = 4 \u2212 11",
+ac5:"El atajo (sin escribir el paso del medio)",ac6:"Problemas sencillos",ac7:"Problemas complejos",
+m6:"Lee el problema, pl\u00e1ntealo con una ecuaci\u00f3n y escribe el resultado. Al enviarlo ver\u00e1s la soluci\u00f3n.",
+m7:"Problema de varios pasos: l\u00e9elo con calma, define la x y escribe la ecuaci\u00f3n antes de resolver.",
+sh_sub:"\u2714 El {0} ha pasado al otro miembro restando.",
+sh_add:"\u2714 El {0} ha pasado al otro miembro sumando.",
+sh_mul:"\u2714 El \u00b7 {0} ha pasado al otro miembro dividiendo.",
+sh_div:"\u2714 El \u00f7 {0} ha pasado al otro miembro multiplicando.",
+sh_gen:"\u2714 Movimiento correcto: la igualdad se mantiene.",
+m5:"Resuelve con el atajo: salta directamente a la l\u00ednea en la que el n\u00famero ya ha pasado al otro miembro con el signo cambiado.",
+sh_goal:"Objetivo: dejar la x sola, pero escribiendo menos l\u00edneas que en la balanza.",
+sh_free:"Aqu\u00ed no escribes el paso del medio: lo que suma pasa restando, lo que resta pasa sumando, lo que multiplica pasa dividiendo y lo que divide pasa multiplicando.",
+sh_next:"Escribe directamente el resultado del movimiento:",
+sh_try:"\ud83d\udc49 Para practicarlo t\u00fa: ve a \u00abPr\u00e1ctica libre\u00bb y elige la actividad \u00abEl atajo\u00bb.",
+sh_ph:"por ejemplo: x = 4 \u2212 11",btn_step:"Comprobar paso",
+esc_add:"\u2714 Has sumado {0} a los dos miembros.",esc_sub:"\u2714 Has restado {0} a los dos miembros.",
+esc_mul:"\u2714 Has multiplicado los dos miembros por {0}.",esc_div:"\u2714 Has dividido los dos miembros entre {0}.",
+esc_gen:"\u2714 Paso correcto: el equilibrio se mantiene.",
+esc_same:"Esa l\u00ednea es igual que la anterior. \u00bfQu\u00e9 te estorba para dejar la x sola?",
+esc_one:"Has cambiado solo un miembro. En la balanza, lo que haces en un platillo hay que hacerlo tambi\u00e9n en el otro.",
+esc_bad:"Ese paso rompe el equilibrio: la ecuaci\u00f3n ya no tiene la misma soluci\u00f3n. \u00bfHas hecho lo mismo en los dos miembros?",
+esc_novar:"En esa l\u00ednea ha desaparecido la x. Vuelve a escribirla.",
+esc_neg:"Tienes \u2212x sola. \u00bfCu\u00e1nto vale entonces x? Escribe una l\u00ednea m\u00e1s con x.",
+esc_fin:"\ud83c\udf89 \u00a1Resuelto! x = {0}",esc_chk:"Comprobaci\u00f3n: primer miembro = {0}; segundo miembro = {1}. \u2714",
+r1_t:"Los gigas del verano",
+r1_txt:"En julio te quedas sin datos a mitad de mes y en casa decid\u00eds cambiar de tarifa. En la tienda os ponen dos planes sobre la mesa:<br>\u2022 <b>Plan GBmerke:</b> 15 \u20ac fijos al mes y 0,50 \u20ac por cada GB que gastes.<br>\u2022 <b>Plan QuotaFree:</b> ni un euro de cuota fija, pero 1,20 \u20ac por cada GB.<br>Tu hermana dice que QuotaFree es \u00abgratis si no lo usas\u00bb y t\u00fa sospechas que con series y v\u00eddeos sale car\u00edsimo.<br><b>\u00bfA partir de cu\u00e1ntos gigas al mes deja de interesar QuotaFree?</b>",
+r1_q1:"1) Llama x a los GB que gastas en un mes. Escribe la ecuaci\u00f3n que iguala el precio de los dos planes:",
+r1_ph1:"por ejemplo: 15 + 0,5x = 1,2x",
+r1_q2:"2) \u00bfA partir de cu\u00e1ntos GB conviene el plan GBmerke?",
+r1_ph2:"un n\u00famero de GB",
+r1_q3:"3) Explica con tus palabras qu\u00e9 plan le recomiendas a tu hermana y qu\u00e9 plan a ti:",
+r1_bad:"Esa ecuaci\u00f3n no iguala los dos precios. Con x GB, \u00bfcu\u00e1nto pagas en cada plan (cuota fija + consumo)?",
+r1_model:"15 + 0,50x = 1,20x \u2192 15 = 0,70x \u2192 x \u2248 21,4 GB. Hasta 21 GB sale m\u00e1s barato QuotaFree; desde 22 GB en adelante, GBmerke.",
+r2_t:"Abono o tarjeta",
+r2_txt:"Tienes 15 a\u00f1os y vives en la Comarca de Pamplona. Para ir en villavesa puedes elegir entre:<br>\u2022 <b>Abono mensual joven:</b> 14,53 \u20ac al mes, con viajes sin l\u00edmite.<br>\u2022 <b>Tarjeta monedero:</b> 0,51 \u20ac por viaje.<br><b>\u00bfEn qu\u00e9 situaci\u00f3n conviene cada opci\u00f3n?</b>",
+r2_q1:"1) Llama x al n\u00famero de viajes del mes. Escribe la ecuaci\u00f3n que iguala el coste de las dos opciones:",
+r2_ph1:"por ejemplo: 0,51x = 14,53",
+r2_q2:"2) \u00bfA partir de cu\u00e1ntos viajes al mes conviene el abono?",
+r2_ph2:"un n\u00famero de viajes",
+r2_q3:"3) Explica con tus palabras qu\u00e9 opci\u00f3n conviene en cada situaci\u00f3n:",
+r2_bad:"Esa ecuaci\u00f3n no iguala los dos costes. Con x viajes, \u00bfcu\u00e1nto pagas con el abono? \u00bfY con la tarjeta?",
+r2_model:"14,53 = 0,51x \u2192 x = 14,53 : 0,51 \u2248 28,5 viajes. Con 28 viajes o menos sale mejor la tarjeta monedero; con 29 o m\u00e1s, el abono joven (y adem\u00e1s es ilimitado).",
+rq_ok:"\u2714 \u00a1Eso es! Esa ecuaci\u00f3n iguala las dos opciones. Su soluci\u00f3n es x \u2248 {0}.",
+rq_novar:"Falta la letra: \u00bfqu\u00e9 cantidad no conoces?",
+rn_ok:"\u2714 Correcto.",
+rn_near:"Casi: {0} es el punto de equilibrio exacto. Como se cuentan de uno en uno, \u00bfdesde qu\u00e9 n\u00famero entero conviene?",
+rn_prev:"Con ese n\u00famero todav\u00eda conviene la otra opci\u00f3n. Prueba con el siguiente.",
+rn_bad:"No es ese n\u00famero. Compara el coste de las dos opciones alrededor del punto de equilibrio.",
+r_note:"Tu explicaci\u00f3n se guarda para tu profesor/a.",
+x_unused:""
+},
+eu:{
+title:"Algebra3",
+lang_btn:"Castellano",lang_title:"Gaztelaniara aldatu",
+lg_title:"Nor zara?",
+f_grp:"Taldea",grp_ph:"Aukeratu zure taldea",
+f_alum:"Ikaslea",alum_ph:"Aukeratu zure izena zerrendan",v_alum:"Aukeratu zure izena zerrendan.",
+f_mail:"Posta (arroba aurrekoa)",v_mail:"Idatzi zure posta arrobarik eta zuriunerik gabe.",
+pdf_btn:"\ud83d\udcc4 Nire erantzunak (PDF)",pdf_title:"Nire erantzunak",pdf_hint:"Inprimatze-leihoan aukeratu <b>Gorde PDF gisa</b>.",
+pdf_date:"Data",pdf_q:"Enuntziatua",pdf_a:"Zure erantzuna",pdf_r:"Emaitza",pdf_none:"erantzun gabe",
+pdf_ok:"zuzena",pdf_bad:"ez zuzena",pdf_eq:"baliokidea",pdf_empty:"Oraindik ez duzu erantzunik bidali.",
+wb_send:"Erantzuna bidali",wb_sent:"Erantzuna bidalita.",wb_lock:"Erantzun hau dagoeneko bidali duzu.",
+priv:"<b>Zer bidaltzen da:</b> zure izena, abizena eta taldea, eta balantzan egiten duzuna (idazten dituzun ekuazioak, egiaztapenak eta ebazten dituzun erronkak).<br><b>Zertarako:</b> zure irakasleak zure lana ikusteko eta lagundu ahal izateko.<br><b>Zer ez da bidaltzen:</b> zure gailuko beste ezer.",
+priv_chk:"Informazio hau irakurri dut",btn_start:"Hasi",
+v_grp:"Aukeratu zure taldea.",v_chk:"Markatu informazioa irakurri duzula.",
+who:"\ud83d\udc64 {0}, {1} \u00b7 {2}",btn_logout:"Saioa itxi",
+s_sending:"\u23f3 Bidaltzen\u2026",s_ok:"\u2714 Zure irakasleari bidali zaio",s_unconf:"\u2714 Bidalita (berrespenik gabe)",
+s_pending:"\u26a0 {0} bidali gabe",s_rej:"\u26a0 Bidalketa baztertu da. Esan zure irakasleari.",btn_retry:"Berriro saiatu",
+t_r1:"1. Erronka 1",s_r1:"udako gigak",
+t_r2:"2. Erronka 2",s_r2:"bonua ala txartela",
+t1:"3. Itzuli",s1:"balantzatik ekuaziora",
+t2:"4. Eraiki",s2:"ekuaziotik balantzara",
+t3:"5. Ebatzi",s3:"zer dago zaku bakoitzaren barruan?",
+t4:"6. Papera eta boligrafoa",s4:"lau ariketa ebatzita, balantzaren metodoarekin",
+t5:"7. Bide laburra",s5:"balantzatik betiko erregelara",
+t6:"9. Praktika librea",s6:"aukeratu jarduera eta sakatu Ariketa berria",
+t_wb:"8. Problemak",s_wb:"hitzetatik lehen mailako ekuaziora",
+m_wb:"Irakurri problema bakoitza, planteatu lehen mailako ekuazio batekin eta ebatzi zure koadernoan. Idatzi hemen emaitza eta bidali: orduan ikusiko duzu soluzioa.",
+wb_tip:"Idatzi emaitzaren <b>zenbakiak</b> soilik, <b>zuriunez</b> bananduta: <b>36 51</b>, <b>\u00b15</b>, <b>1/2</b>, <b>2,4</b>. Ekuazioak soluziorik ez badu, hitzez azaldu.",
+wb_ph:"emaitza (zenbakiak soilik)",wb_phn:"soluziorik ba al du? azaldu",
+wb_ok:"\u2714 Zuzena!",wb_bad:"\u2718 Ez da zuzena. Berrikusi planteamendua eta saiatu berriro.",
+wb_empty:"Idatzi lehenik zure emaitza.",wb_sol:"Soluzioa:",wb_none:"Ez du soluzio errealik (\u0394 &lt; 0).",
+wb_prog:"\u2714 {0}/{1}",
+sh_intro:"Balantzan beti gauza bera egiten dugu bi platerretan. Emaitzari erreparatzen badiozu, badirudi zenbakia beste aldera \u00absaltatzen\u00bb duela, zeinua aldatuta. Mugimendu bera da, labur esanda.",
+sh_bal:"Balantzarekin",sh_sho:"Bide laburra",sh_why:"Zergatik?",
+sh_t1:"Batzen dagoena kentzen pasatzen da",
+sh_t2:"Kentzen dagoena batzen pasatzen da",
+sh_t3:"Biderkatzen dagoena zatitzen pasatzen da",
+sh_t4:"Zatitzen dagoena biderkatzen pasatzen da",
+sh_r1:"Lehen atalaren <b>+ 11</b> hori <b>\u2212 11</b> gisa agertzen da bigarrenean.",
+sh_r2:"Lehen atalaren <b>\u2212 7</b> hori <b>+ 7</b> gisa agertzen da bigarrenean.",
+sh_r3:"x-rekin doan <b>\u00b7 4</b> hori <b>zatitzen</b> agertzen da bigarren atalean.",
+sh_r4:"x-ri eragiten dion <b>\u00f7 5</b> hori <b>biderkatzen</b> agertzen da bigarren atalean.",
+sh_w1:"Bi platerretatik 11 pisu kentzean, ezkerrekoan kutxa bakarrik gelditzen da eta eskuinekoan 11 pisu gutxiago.",
+sh_w2:"Bi platerretan 7 pisu gehitzean, kutxa bakarrik gelditzen da ezkerrean eta 7 pisu gehiago eskuinean.",
+sh_w3:"Bi platerrak 4 talde berdinetan banatuz gero, ezkerrean kutxa 1 gelditzen da eta eskuinean laurdena.",
+sh_w4:"Bi platerrak bost halako eginez gero, ezkerrean kutxa osatzen da eta eskuinean bost halako dago.",
+sh_warn:"Bide laburra bi ataletan gauza bera egiten baduzu bakarrik balio du. Zalantzarik baduzu, itzuli balantzara: ez du huts egiten.",
+pb_intro:"Begiratu nola ebazten den ekuazio bakoitza urratsez urrats. Konturatu zaitez atal batean egiten den guztia bestean ere egiten dela: horrela balantzak orekatuta jarraitzen du.",
+pb_t1:"Gauza bera batu bi ataletan",pb_t2:"Gauza bera kendu bi ataletan",
+pb_t3:"Bi atalak biderkatu",pb_t4:"Bi atalak zatitu",
+pb_i1:"Ezkerreko platerrean x kutxa eta 7 puxika daude. Kutxa bakarrik uzteko, <b>7 pisu gehitzen dizkiot plater bakoitzari</b>.",
+pb_i2:"Ezkerreko platerrean x kutxa eta 11 pisu daude. Kutxa bakarrik utzi nahi dut \u2192 <b>11 pisu kentzen ditut plater bakoitzetik</b>.",
+pb_i3:"Ezkerreko platerrean kutxaren <i>bosten bat</i> baino ez dago. <b>Bi platerrak 5ez biderkatzen ditut</b> kutxa osoa izateko.",
+pb_i4:"Plater batean 4 kutxa berdin daude. <b>Plater bakoitza 4z zatitzen badut</b>, kutxa 1 gelditzen zait.",
+pb_opadd:"{0} batzen diet bi atalei",pb_opsub:"{0} kentzen diet bi atalei",
+pb_opmul:"bi atalak {0}ez biderkatzen ditut",pb_opdiv:"bi atalak {0}z zatitzen ditut",
+pb_ch:"Egiaztapena:",
+pb_tip:"Frakzio bat idazteko, erabili barra: <b>x/5</b>, <b>(x+2)/3</b>. Pantailan frakzio gisa ikusiko da, izendatzailea azpian.",
+ac1:"Itzuli",ac2:"Eraiki",ac3:"Ebatzi objektuekin",ac4:"Papera eta boligrafoa (idatziz ebatzi)",act:"Jarduera",
+lvl:"Maila",lv1:"1 \u00b7 soberan dagoena kendu",lv2:"2 \u00b7 platerak banatu edo biderkatu",lv3:"3 \u00b7 bi mugimendu",lv4:"4 \u00b7 zakuak bi platerretan",
+sol:"Zakuaren barruan",so_mix:"Nahasketa: pisuak, puxikak edo hutsik",so_pos:"Pisuak soilik",so_zero:"Hutsik",so_neg:"Puxikak soilik",
+btn_new:"\ud83c\udfb2 Ariketa berria",
+m1:"Begiratu balantza bakoitzari eta idatzi ikurrekin ikusten duzuna.",
+m2:"Eraiki balantza bakoitza zakuak, pisuak eta puxikak platerretara arrastatuz.",
+m3:"Aurkitu zer dagoen zaku bakoitzaren barruan. Arrastatu objektu bat balantzara: bi platerretan gehitzen da. Kentzeko, arrastatu kanpora. Pisuen eta puxiken pisua alda dezakezu.",
+m4:"Ebatzi ekuazio bakoitza lerroz lerro idatziz, balantzan bezala: atal batean egiten duzuna, bestean ere egin.",
+ex_n:"{0}. ariketa",ex_sol:"Soluzioa:",
+q1_lbl:"Balantzaren ekuazioa",q1_ph:"adibidez: 2x + 3 = 11",btn_check:"Egiaztatu",
+btn_clr:"Hustu platerrak",btn_undo:"\u21a9 Desegin",btn_reset:"\u27f2 Berriz hasi",
+btn_send:"Erantzunak bidali",
+send_missing:"Amaitzeke dituzu: {0}. Sakatu berriro hala ere bidaltzeko.",
+send_ok:"\u2714 Erantzunak bidali dira",send_practice:"Praktika modua: ez da ezer bidali.",
+send_fail:"Ezin izan da bidali. Sakatu berriro edo esan zure irakasleari.",
+shelf:"Biltegia:",w_lbl:"Pisuen eta puxiken pisua:",w_hint:"Aldatu laukitxoko zenbakia eta objektuaren balioa aldatuko da.",
+tk_b:"zakua x",tk_nb:"zakua \u2212x",tk_u:"pisua",tk_g:"puxika",
+n_b:"zakua (x)",n_nb:"zaku negatiboa (\u2212x)",n_u:"{0}(e)ko pisua",n_g:"\u2212{0}(e)ko puxika",
+o_b:"zaku 1 (x)",o_nb:"zaku negatibo 1 (\u2212x)",o_u:"{0}(e)ko pisu 1",o_g:"\u2212{0}(e)ko puxika 1",
+nb1:"zaku",nbN:"zaku",nnb1:"zaku negatibo",nnbN:"zaku negatibo",nu1:"pisu",nuN:"pisu",ng1:"puxika",ngN:"puxika",
+aria_L:"Ezkerreko platerra",aria_R:"Eskuineko platerra",empty:"hutsik",a_w:"pisua {0}",
+l_init:"Hasierako egoera",l_rm:"Plater bakoitzetik kendu: {0}",l_add:"Plater bakoitzean gehitu: {0}",
+f1_noletter:"Zure ekuazioak ez du letrarik. Nola adierazten duzu zakuen barruan dagoena?",
+f1_ok:"Hori da! Balantza itzuli duzu.",
+f1_equiv:"Ekuazio horrek balantzak duen soluzio bera du, baina ez du platerretan dagoena deskribatzen. Zer dago zehazki bakoitzean?",
+dg1_L1:"Zure lehen atala ezkerreko platerrarekin bat dator. Begiratu eskuinekoari: zenbat zaku eta zenbat pisu daude?",
+dg1_R1:"Zure bigarren atala eskuineko platerrarekin bat dator. Begiratu ezkerrekoari: zenbat zaku eta zenbat pisu daude?",
+dg1_L2:"Zure lehen atala eskuineko platerrarekin bat dator. Zer dago beste platerrean?",
+dg1_R2:"Zure bigarren atala ezkerreko platerrarekin bat dator. Zer dago beste platerrean?",
+dg1_N:"Zure ekuazioa ez dator balantzarekin bat. Zenbat zaku eta zenbat pisu daude plater bakoitzean? Kopuru bakoitza agertzen da zure ekuazioan?",
+dg2_L:"Zure ezkerreko platerra ekuazioarekin bat dator. Eta eskuinekoa? Zenbat zaku eta zenbat pisu ditu ekuazioan?",
+dg2_R:"Zure eskuineko platerra ekuazioarekin bat dator. Eta ezkerrekoa? Zenbat zaku eta zenbat pisu ditu ekuazioan?",
+dg2_N:"Zure balantza ez dator ekuazioarekin bat. Zer zenbaki doa x-ren ondoan alde bakoitzean? Zein doa bakarrik?",
+e_num:"Ez dut ulertzen \u00ab{0}\u00bb zenbakia.",e_pow:"Hemen lehen mailako ekuazioak bakarrik daude: berreturarik ez.",e_sym:"Ez dut ulertzen \u00ab{0}\u00bb ikurra.",
+e_empty:"Ekuazioaren bi aldeetako bat idatzi gabe dago.",e_mulvar:"Hemen lehen maila soilik dago: ez biderkatu letra letrarekin.",
+e_divvar:"Maila honetan ezin da letra batez zatitu.",e_div0:"Ezin da 0z zatitu.",
+e_end:"Badirudi adierazpenaren amaieran zerbait falta dela.",e_paren:"Parentesi bat itxi gabe dago.",e_pos:"Ez dut ulertzen \u00ab{0}\u00bb toki horretan.",
+e_noeq:"Ekuazio batek = ikurra behar du bi platerren artean.",e_twoeq:"= ikur bat bakarrik egon daiteke.",e_onevar:"Erabili letra bakarra zenbaki ezezagunerako.",
+f2_empty:"Platerrak hutsik daude. Zer dio ekuazioak plater bakoitzean jarri behar dela?",
+f2_ok:"Balantza orekatuta dago eta ekuazioarekin bat dator!",
+f2_swap:"Platerrak alderantziz jarri dituzu, baina ekuazioa bera da. Zergatik da berdin?",
+f2_equiv:"Balantza orekatzen da, baina ez da ekuazioarena: soluzio bera du, ez plater berak. Zer darama plater bakoitzak ekuazioan? Eta zure balantzan?",
+note:"Pisu bat eta puxika bat plater berean elkar konpentsatzen dute. Zer gelditzen da orain plater horretan?",
+maxb:"Plater horrek 8 zaku ditu jada, gehienezkoa.",maxu:"Plater horretan ez da pisu gehiago sartzen.",maxg:"Plater horretan ez da puxika gehiago sartzen.",
+drag_hint:"Arrastatu objektu hau platerretako batera.",
+er_u:"Bi platerretan ez dago {0}(e)ko pisurik kentzeko. Zer beste gauza egin dezakezu bi platerretan?",
+er_g:"Bi platerretan ez dago \u2212{0}(e)ko puxikarik kentzeko. Zer beste gauza egin dezakezu bi platerretan?",
+er_b:"Bi platerretan ez dago x zakurik. Zein platerrek ditu gutxiago?",
+er_nb:"Bi platerretan ez dago \u2212x zakurik. Zer gehitu zenezake bietan?",
+er_b8:"Plater bakoitzak 8 zaku onartzen ditu gehienez.",
+solved:"Zakua bakarrik dago! Zer dauka barruan?",
+solved_neg:"\u2212x zaku bat duzu bakarrik. Orduan, zenbat da x?",
+vf_pre:"Zaku bakoitzak dauka",vf_post:"(+ pisuak \u00b7 \u2212 puxikak)",
+v_num:"Idatzi zenbaki bat.",v_txt:"{0}: ezkerreko platerra = {1}, eskuineko platerra = {2}. ",
+v_ok:"Orekatzen da!",v_bad:"Ez da orekatzen. Zein platerrek pisatzen du gehiago? Zer gertatu daiteke zure urratsetan?",
+cont_pos:"Zaku bakoitzean {0} izanda",cont_neg:"Zaku bakoitzean {0} izanda",cont_zero:"Zakua hutsik izanda",cont_frac:"x = {0} izanda",
+esc_goal:"Helburua: x bakarrik uztea atal batean. Lehenik batu edo kendu; gero biderkatu edo zatitu.",
+esc_next:"Idatzi hurrengo lerroa:",esc_ph:"adibidez: x + 11 \u2212 11 = 4 \u2212 11",
+ac5:"Bide laburra (erdiko urratsa idatzi gabe)",ac6:"Problema errazak",ac7:"Problema konplexuak",
+m6:"Irakurri problema, planteatu ekuazio batekin eta idatzi emaitza. Bidaltzean soluzioa ikusiko duzu.",
+m7:"Urrats askotako problema: irakurri patxadaz, definitu x eta idatzi ekuazioa ebatzi aurretik.",
+sh_sub:"\u2714 {0} hori beste atalera pasatu da kentzen.",
+sh_add:"\u2714 {0} hori beste atalera pasatu da batzen.",
+sh_mul:"\u2714 \u00b7 {0} hori beste atalera pasatu da zatitzen.",
+sh_div:"\u2714 \u00f7 {0} hori beste atalera pasatu da biderkatzen.",
+sh_gen:"\u2714 Mugimendu zuzena: berdintza mantentzen da.",
+m5:"Ebatzi bide laburrarekin: salto egin zuzenean zenbakia beste atalera zeinua aldatuta pasatu den lerrora.",
+sh_goal:"Helburua: x bakarrik uztea, baina balantzan baino lerro gutxiago idatziz.",
+sh_free:"Hemen erdiko urratsa ez duzu idazten: batzen dagoena kentzen pasatzen da, kentzen dagoena batzen, biderkatzen dagoena zatitzen eta zatitzen dagoena biderkatzen.",
+sh_next:"Idatzi zuzenean mugimenduaren emaitza:",
+sh_try:"\ud83d\udc49 Zuk praktikatzeko: joan \u00abPraktika librera\u00bb eta aukeratu \u00abBide laburra\u00bb jarduera.",
+sh_ph:"adibidez: x = 4 \u2212 11",btn_step:"Urratsa egiaztatu",
+esc_add:"\u2714 Bi atalei {0} gehitu diezu.",esc_sub:"\u2714 Bi atalei {0} kendu diezu.",
+esc_mul:"\u2714 Bi atalak {0}(e)z biderkatu dituzu.",esc_div:"\u2714 Bi atalak {0}(e)z zatitu dituzu.",
+esc_gen:"\u2714 Urrats zuzena: oreka mantentzen da.",
+esc_same:"Lerro hori aurrekoaren berdina da. Zer da oztopo x bakarrik uzteko?",
+esc_one:"Atal bakarra aldatu duzu. Balantzan, plater batean egiten duzuna bestean ere egin behar da.",
+esc_bad:"Urrats horrek oreka hausten du: ekuazioak ez du soluzio bera. Gauza bera egin duzu bi ataletan?",
+esc_novar:"Lerro horretan x desagertu da. Idatzi berriro.",
+esc_neg:"\u2212x bakarrik duzu. Orduan, zenbat da x? Idatzi lerro bat gehiago x-rekin.",
+esc_fin:"\ud83c\udf89 Ebatzita! x = {0}",esc_chk:"Egiaztapena: lehen atala = {0}; bigarren atala = {1}. \u2714",
+r1_t:"Udako gigak",
+r1_txt:"Uztailean hilabetearen erdian datu gabe gelditu zara eta etxean tarifa aldatzea erabaki duzue. Dendan bi plan jarri dizkizuete mahai gainean:<br>\u2022 <b>GBmerke plana:</b> 15 \u20ac finko hilean eta 0,50 \u20ac gastatzen duzun GB bakoitzeko.<br>\u2022 <b>QuotaFree plana:</b> kuota finkorik gabe, baina 1,20 \u20ac GB bakoitzeko.<br>Zure ahizpak dio QuotaFree \u00abdoan dela erabiltzen ez baduzu\u00bb, eta zuk susmoa duzu telesail eta bideoekin oso garestia dela.<br><b>Zenbat gigatatik aurrera uzten dio QuotaFreek interesgarria izateari?</b>",
+r1_q1:"1) Deitu x hilabetean gastatzen dituzun GB-ei. Idatzi bi planen prezioa berdintzen duen ekuazioa:",
+r1_ph1:"adibidez: 15 + 0,5x = 1,2x",
+r1_q2:"2) Zenbat GB-tatik aurrera komeni da GBmerke plana?",
+r1_ph2:"GB kopuru bat",
+r1_q3:"3) Azaldu zure hitzetan zein plan gomendatzen diozun ahizpari eta zein zuretzat:",
+r1_bad:"Ekuazio horrek ez ditu bi prezioak berdintzen. x GB-rekin, zenbat ordaintzen duzu plan bakoitzean (kuota finkoa + kontsumoa)?",
+r1_model:"15 + 0,50x = 1,20x \u2192 15 = 0,70x \u2192 x \u2248 21,4 GB. 21 GB arte QuotaFree merkeagoa da; 22 GB-tik aurrera, GBmerke.",
+r2_t:"Bonua ala txartela",
+r2_txt:"15 urte dituzu eta Iru\u00f1errian bizi zara. Billabesan ibiltzeko, bi aukera hauetako bat hautatu dezakezu:<br>\u2022 <b>Gazteentzako hileko bonua:</b> 14,53 \u20ac hilean, nahi adina bidaia egiteko (mugarik gabe).<br>\u2022 <b>Txartel monederoa:</b> 0,51 \u20ac bidaia bakoitzeko.<br><b>Zein egoeratan da komenigarria aukera bakoitza?</b>",
+r2_q1:"1) Deitu x hilabeteko bidaia kopuruari. Idatzi bi aukeren kostua berdintzen duen ekuazioa:",
+r2_ph1:"adibidez: 0,51x = 14,53",
+r2_q2:"2) Zenbat bidaiatatik aurrera komeni da bonua?",
+r2_ph2:"bidaia kopuru bat",
+r2_q3:"3) Azaldu zure hitzetan zein aukera komeni den egoera bakoitzean:",
+r2_bad:"Ekuazio horrek ez ditu bi kostuak berdintzen. x bidaiarekin, zenbat ordaintzen duzu bonuarekin? Eta txartelarekin?",
+r2_model:"14,53 = 0,51x \u2192 x = 14,53 : 0,51 \u2248 28,5 bidaia. 28 bidaia edo gutxiagorekin txartel monederoa hobea da; 29 bidaiatik aurrera, gazte-bonua (gainera, mugarik gabe).",
+rq_ok:"\u2714 Hori da! Ekuazio horrek bi aukerak berdintzen ditu. Soluzioa x \u2248 {0} da.",
+rq_novar:"Letra falta da: zein kopuru ez dakizu?",
+rn_ok:"\u2714 Zuzena.",
+rn_near:"Ia-ia: {0} da oreka-puntu zehatza. Banaka zenbatzen direnez, zein zenbaki osotik aurrera komeni da?",
+rn_prev:"Zenbaki horrekin beste aukera komeni da oraindik. Saiatu hurrengoarekin.",
+rn_bad:"Ez da zenbaki hori. Konparatu bi aukeren kostua oreka-puntuaren inguruan.",
+r_note:"Zure azalpena zure irakaslearentzat gordetzen da.",
+x_unused:""
+}
+};
+let L='es';
+function pl(n,k){const d=I18N[L];return n+' '+(n===1?d['n'+k+'1']:d['n'+k+'N']);}
+function tr(key,args,lang){
+  const d=I18N[lang||L]||I18N.es;let s=d[key];if(s===undefined)s=I18N.es[key];if(s===undefined)return key;
+  if(args)args.forEach((a,i)=>{
+    let v=a;
+    if(a&&typeof a==='object'){const dd=I18N[lang||L]||I18N.es;v=a.n+' '+(a.n===1?dd['n'+a.k+'1']:dd['n'+a.k+'N']);}
+    s=s.split('{'+i+'}').join(String(v));
+  });
+  return s;
+}
+/* ================= MATEMATICAS ================= */
+const EPS=1e-9,MINUS='\u2212';
+function rng(seed){let a=(seed>>>0)||1;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function ri(r,lo,hi){return lo+Math.floor(r()*(hi-lo+1));}
+function same(p,q){return Math.abs(p.a-q.a)<EPS&&Math.abs(p.b-q.b)<EPS;}
+function tokenize(s){
+  const tk=[];let i=0;
+  while(i<s.length){
+    const c=s[i];
+    if(/[0-9.]/.test(c)){let j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;const t=s.slice(i,j);
+      if(!/^(\d+\.?\d*|\.\d+)$/.test(t))throw new Error(tr('e_num',[t]));
+      tk.push({t:'n',v:parseFloat(t)});i=j;continue;}
+    if(/\p{L}/u.test(c)){tk.push({t:'v',v:c.toLowerCase()});i++;continue;}
+    if('+-*/()'.includes(c)){tk.push({t:'o',v:c});i++;continue;}
+    if(c==='^')throw new Error(tr('e_pow'));
+    throw new Error(tr('e_sym',[c]));
+  }
+  return tk;
+}
+function mulLin(v,w){
+  if(Math.abs(v.a)>EPS&&Math.abs(w.a)>EPS)throw new Error(tr('e_mulvar'));
+  return{a:v.a*w.b+v.b*w.a,b:v.b*w.b};
+}
+function divLin(v,w){
+  if(Math.abs(w.a)>EPS)throw new Error(tr('e_divvar'));
+  if(Math.abs(w.b)<EPS)throw new Error(tr('e_div0'));
+  return{a:v.a/w.b,b:v.b/w.b};
+}
+function parseSide(tk,vars){
+  let p=0;
+  const startsFactor=k=>k&&(k.t==='n'||k.t==='v'||(k.t==='o'&&k.v==='('));
+  function expr(){
+    let v=term();
+    while(tk[p]&&tk[p].t==='o'&&(tk[p].v==='+'||tk[p].v==='-')){
+      const op=tk[p++].v;if(p>=tk.length)throw new Error(tr('e_end'));
+      const w=term();v=op==='+'?{a:v.a+w.a,b:v.b+w.b}:{a:v.a-w.a,b:v.b-w.b};
+    }
+    return v;
+  }
+  function term(){
+    let v=factor();
+    for(;;){
+      const k=tk[p];
+      if(k&&k.t==='o'&&(k.v==='*'||k.v==='/')){
+        p++;if(p>=tk.length)throw new Error(tr('e_end'));
+        const w=factor();v=k.v==='*'?mulLin(v,w):divLin(v,w);
+      }else if(startsFactor(k)){const w=factor();v=mulLin(v,w);}
+      else break;
+    }
+    return v;
+  }
+  function factor(){
+    const k=tk[p];
+    if(!k)throw new Error(tr('e_end'));
+    if(k.t==='o'&&(k.v==='+'||k.v==='-')){
+      p++;if(p>=tk.length)throw new Error(tr('e_end'));
+      const w=factor();return k.v==='-'?{a:-w.a,b:-w.b}:w;
+    }
+    if(k.t==='n'){p++;return{a:0,b:k.v};}
+    if(k.t==='v'){p++;vars.add(k.v);return{a:1,b:0};}
+    if(k.t==='o'&&k.v==='('){
+      p++;const v=expr();
+      if(!tk[p]||tk[p].v!==')')throw new Error(tr('e_paren'));
+      p++;return v;
+    }
+    throw new Error(tr('e_pos',[k.v]));
+  }
+  const v=expr();
+  if(p<tk.length)throw new Error(tr('e_pos',[tk[p].v]));
+  return v;
+}
+function parseEq(str){
+  let s=String(str||'').replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u00d7\u00b7]/g,'*').replace(/[\u00f7:]/g,'/').replace(/,/g,'.').replace(/\s+/g,'');
+  const parts=s.split('=');
+  if(parts.length!==2)throw new Error(tr(parts.length<2?'e_noeq':'e_twoeq'));
+  const vars=new Set(),sides=[];
+  for(const part of parts){
+    const tk=tokenize(part);
+    if(!tk.length)throw new Error(tr('e_empty'));
+    sides.push(parseSide(tk,vars));
+  }
+  if(vars.size>1)throw new Error(tr('e_onevar'));
+  return{L:sides[0],R:sides[1],vars};
+}
+function judge(e,tg){
+  if(same(e.L,tg.L)&&same(e.R,tg.R))return'exact';
+  if(same(e.L,tg.R)&&same(e.R,tg.L))return'swap';
+  const u1=e.L.a-e.R.a,v1=e.R.b-e.L.b,u2=tg.L.a-tg.R.a,v2=tg.R.b-tg.L.b;
+  if(Math.abs(u1)>EPS&&Math.abs(u2)>EPS&&Math.abs(v1*u2-v2*u1)<EPS)return'equiv';
+  return'no';
+}
+function diag(st,tg,ctx){
+  const l1=same(st.L,tg.L),r1=same(st.R,tg.R),l2=same(st.L,tg.R),r2=same(st.R,tg.L);
+  if(ctx===2){
+    if(l1&&!r1)return tr('dg2_L');
+    if(r1&&!l1)return tr('dg2_R');
+    return tr('dg2_N');
+  }
+  if(l1&&!r1)return tr('dg1_L1');
+  if(r1&&!l1)return tr('dg1_R1');
+  if(l2&&!r2)return tr('dg1_L2');
+  if(r2&&!l2)return tr('dg1_R2');
+  return tr('dg1_N');
+}
+/* --- generador de balanzas (modos 1-3): ax+b = cx+d --- */
+function genOK(level,a,b,c,d){
+  if(a<1||a>8||c<0||c>8||a===c)return false;
+  if(Math.abs(b)>20||Math.abs(d)>20||Math.abs(d-b)>20)return false;
+  if(level===1)return a===1&&c===0&&b>=1&&d>=0;
+  if(level===2)return a>=2&&a<=4&&c===0&&b>=1&&d>=0;
+  if(level===3)return c>=1&&c<=2&&a-c>=1&&a-c<=2&&b>=0&&d>=0;
+  return a<=4&&c<=2&&(b<0||d<0);
+}
+function solX(sol,r){
+  if(sol==='pos')return ri(r,1,6);
+  if(sol==='zero')return 0;
+  if(sol==='neg')return ri(r,-6,-1);
+  const u=r();
+  return u<0.45?ri(r,1,6):u<0.6?0:ri(r,-6,-1);
+}
+function gen(level,seed,sol){
+  sol=sol||'mix';
+  const si={mix:0,pos:1,zero:2,neg:3}[sol]||0;
+  const r=rng(seed*7919+level*104729+si*1299709);
+  for(let t=0;t<800;t++){
+    const x=solX(sol,r);let a,b,c;
+    if(level===1){a=1;c=0;b=ri(r,1,12);}
+    else if(level===2){a=ri(r,2,4);c=0;b=ri(r,1,12);}
+    else if(level===3){c=ri(r,1,2);a=c+ri(r,1,2);b=ri(r,0,12);}
+    else{a=ri(r,1,4);c=ri(r,0,2);b=ri(r,-10,10);}
+    const d=(a-c)*x+b;
+    if(genOK(level,a,b,c,d))return{a,b,c,d,x};
+  }
+  const x=sol==='neg'?-2:sol==='zero'?0:3,b=level===4?-5:5;
+  return{a:1,b,c:0,d:x+b,x};
+}
+/* --- generador para resolver escribiendo --- */
+function genW(level,seed){
+  const r=rng(seed*6151+level*53173);
+  const nz=(lo,hi)=>{let v=0;for(let i=0;i<40&&v===0;i++)v=ri(r,lo,hi);return v||3;};
+  if(level===1){const x=nz(-10,10),b=nz(-12,12);return{L:{x:1,c:b},R:{x:0,c:x+b},X:x};}
+  if(level===2){
+    if(r()<0.5){const a=ri(r,2,6),x=nz(-8,8);return{L:{x:a,c:0},R:{x:0,c:a*x},X:x};}
+    const n=ri(r,2,5),d=nz(-8,8);return{L:{x:1/n,c:0},R:{x:0,c:d},X:n*d};
+  }
+  if(level===3){
+    if(r()<0.5){const a=ri(r,2,6),x=nz(-6,6),b=nz(-12,12);return{L:{x:a,c:b},R:{x:0,c:a*x+b},X:x};}
+    const n=ri(r,2,5),k=nz(-6,6),b=nz(-10,10);return{L:{x:1/n,c:b},R:{x:0,c:k+b},X:n*k};
+  }
+  for(let t=0;t<200;t++){
+    let a=ri(r,1,5),c=ri(r,1,5);
+    if(a===c)continue;
+    if(r()<0.3)a=-a;
+    const x=nz(-6,6),b=nz(-12,12),d=(a-c)*x+b;
+    if(a!==c&&Math.abs(d)<=40)return{L:{x:a,c:b},R:{x:c,c:d},X:x};
+  }
+  return{L:{x:2,c:8},R:{x:5,c:-1},X:3};
+}
+/* --- formato --- */
+function numAbs(v){
+  const r=Math.round(v*1e9)/1e9;
+  if(Number.isInteger(r))return String(r);
+  for(let d=2;d<=24;d++){const n=r*d;if(Math.abs(n-Math.round(n))<1e-9)return Math.round(n)+'/'+d;}
+  return String(Math.round(r*1e4)/1e4);
+}
+function numSigned(v){return(v<0?MINUS:'')+numAbs(Math.abs(v));}
+function coefAbs(a){
+  const r=a;
+  if(Math.abs(r-1)<1e-9)return'x';
+  if(r<1){const inv=1/r;if(Math.abs(inv-Math.round(inv))<1e-6)return'x/'+Math.round(inv);}
+  return numAbs(r)+'x';
+}
+function fmtSideG(p){
+  const parts=[];
+  if(Math.abs(p.x)>EPS)parts.push({neg:p.x<0,txt:coefAbs(Math.abs(p.x))});
+  if(Math.abs(p.c)>EPS)parts.push({neg:p.c<0,txt:numAbs(Math.abs(p.c))});
+  if(!parts.length)return'0';
+  if(parts.length===2&&parts[0].neg&&!parts[1].neg)parts.reverse();
+  return parts.map((q,i)=>(i===0?(q.neg?MINUS:''):(q.neg?' '+MINUS+' ':' + '))+q.txt).join('');
+}
+function fmtEqG(s){return fmtSideG(s.L)+' = '+fmtSideG(s.R);}
+function fmtState(s){return fmtEqG(s);}
+function dec(v,n){const k=Math.pow(10,n===undefined?1:n);return String(Math.round(v*k)/k).replace('.',',');}
+/* resaltado para el registro de pasos con objetos (enteros) */
+function termList(p){const t=[];if(p.x)t.push({k:'x',v:p.x});if(p.c)t.push({k:'c',v:p.c});return t;}
+function absTxt(t){return t.k==='x'?(Math.abs(t.v)===1?'x':Math.abs(t.v)+'x'):String(Math.abs(t.v));}
+function sideHTML(p,hl){
+  const t=termList(p);
+  if(!t.length)return(hl&&(hl.x||hl.c))?'<mark class="chg">0</mark>':'0';
+  return t.map((q,i)=>{
+    const txt=(i===0?(q.v<0?MINUS:''):(q.v<0?' '+MINUS+' ':' + '))+absTxt(q);
+    return(hl&&hl[q.k])?'<mark class="chg">'+txt+'</mark>':txt;
+  }).join('');
+}
+function sidePlain(p){return sideHTML(p,null);}
+function fmtInt(s){return sidePlain(s.L)+' = '+sidePlain(s.R);}
+function solvedVal(s){
+  if(s.L.x===1&&s.L.c===0&&s.R.x===0)return s.R.c;
+  if(s.R.x===1&&s.R.c===0&&s.L.x===0)return s.L.c;
+  return null;
+}
+function solvedNeg(s){
+  if(s.L.x===-1&&s.L.c===0&&s.R.x===0)return-s.R.c;
+  if(s.R.x===-1&&s.R.c===0&&s.L.x===0)return-s.L.c;
+  return null;
+}
+/* ---- presentacion matematica: LaTeX con KaTeX (y respaldo HTML) ---- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fracBox(a,b){return '<span class="frac"><span class="fn">'+a+'</span><span class="fd">'+b+'</span></span>';}
+function toLatex(str){
+  let s=String(str==null?'':str).trim();
+  if(s.includes('\\'))return s;
+  s=s.replace(/[-\u2212\u2013\u2014]/g,'-').replace(/[*\u00d7]/g,'\u00b7').replace(/[\u00f7:]/g,'/');
+  let i=0;
+  function group(stop){
+    const at=[];
+    while(i<s.length){
+      const c=s[i];
+      if(c===')'&&stop)break;
+      if(c==='('){i++;const inner=group(true);if(s[i]===')')i++;at.push({t:'a',h:'('+inner+')'});continue;}
+      if(/[0-9.,]/.test(c)){let j=i;while(j<s.length&&/[0-9.,]/.test(s[j]))j++;at.push({t:'a',h:s.slice(i,j)});i=j;continue;}
+      if(/\p{L}/u.test(c)){at.push({t:'a',h:c});i++;continue;}
+      if(c==='/'){at.push({t:'/'});i++;continue;}
+      if(c==='^'){i++;let j=i;if(s[i]==='('){let dep=0;while(j<s.length){if(s[j]==='(')dep++;if(s[j]===')'){dep--;if(!dep){j++;break;}}j++;}at.push({t:'p',h:s.slice(i,j).replace(/^\(|\)$/g,'')});}
+        else{while(j<s.length&&/[0-9]/.test(s[j]))j++;at.push({t:'p',h:s.slice(i,j)||'2'});}
+        i=j;continue;}
+      if(c==='+'||c==='-'||c==='='||c==='\u00b7'){at.push({t:'o',v:c});i++;continue;}
+      if(c===' '){i++;continue;}
+      at.push({t:'a',h:c});i++;
+    }
+    for(let k=0;k<at.length;k++){
+      if(at[k].t==='p'&&at[k-1]&&at[k-1].t==='a'){at.splice(k-1,2,{t:'a',h:at[k-1].h+'^{'+at[k].h+'}'});k--;}
+    }
+    for(let k=0;k<at.length;k++){
+      if(at[k].t==='o'&&at[k].v==='-'&&at[k+1]&&at[k+1].t==='a'){
+        const p=at[k-1];
+        if(!p||p.t==='o'||p.t==='/'){at.splice(k,2,{t:'a',h:'-'+at[k+1].h});k--;}
+      }
+    }
+    for(let k=0;k<at.length-1;k++){
+      if(at[k].t==='a'&&at[k+1].t==='a'){at.splice(k,2,{t:'a',h:at[k].h+at[k+1].h});k--;}
+    }
+    for(let k=0;k<at.length;k++){
+      if(at[k].t==='/'&&at[k-1]&&at[k-1].t==='a'&&at[k+1]&&at[k+1].t==='a'){
+        let num=at[k-1].h,den=at[k+1].h,sign='';
+        if(num.startsWith('-(')&&num.endsWith(')')){sign='- ';num=num.slice(2,-1);}
+        else if(num.startsWith('(')&&num.endsWith(')')){num=num.slice(1,-1);}
+        if(den.startsWith('(')&&den.endsWith(')')){den=den.slice(1,-1);}
+        at.splice(k-1,3,{t:'a',h:sign+'\\dfrac{'+num+'}{'+den+'}'});k-=2;
+      }
+    }
+    return at.map(q=>{
+      if(q.t==='o')return q.v==='\u00b7'?' \\cdot ':' '+q.v+' ';
+      if(q.t==='/')return'/';
+      return q.h;
+    }).join('').replace(/\s{2,}/g,' ').trim();
+  }
+  return group(false);
+}
+function mathFallbackHTML(str){
+  let s=String(str==null?'':str).replace(/[-\u2212\u2013\u2014]/g,'-').replace(/[*\u00d7]/g,'\u00b7').replace(/[\u00f7:]/g,'/');
+  return esc(s).replace(/-/g,'\u2212').replace(/\^(\d+)/g,'<sup>$1</sup>');
+}
+function mathHTML(str){
+  const tex=toLatex(str);
+  if(window.katex){
+    try{return window.katex.renderToString(tex,{throwOnError:false,displayMode:false});}
+    catch(e){}
+  }
+  return mathFallbackHTML(str);
+}
+/* ================= OBJETOS Y DIBUJO ================= */
+const DIMS={b:[64,58],nb:[64,58],u:[36,34],g:[40,54]};
+const KORD={b:0,nb:1,u:2,g:3};
+function panItems(p,W){
+  const out=[];
+  const nx=Math.round(Math.abs(p.x)),kx=p.x<0?'nb':'b';
+  for(let i=0;i<nx;i++)out.push({k:kx,val:1});
+  let v=Math.round(Math.abs(p.c));const kw=p.c<0?'g':'u';
+  const u=Math.max(1,Math.round((W&&W[kw])||1));
+  if(u>1){const q=Math.floor(v/u);for(let i=0;i<q;i++)out.push({k:kw,val:u});v-=q*u;}
+  for(let i=0;i<v;i++)out.push({k:kw,val:1});
+  return out;
+}
+function viewList(prev,cur,W){
+  const key=it=>it.k+':'+it.val;
+  const cnt=list=>{const m=new Map();list.forEach(it=>m.set(key(it),(m.get(key(it))||0)+1));return m;};
+  const a=prev?cnt(panItems(prev,W)):null,b=cnt(panItems(cur,W));
+  const ks=[];const push=k=>{if(ks.indexOf(k)<0)ks.push(k);};
+  if(a)a.forEach((v,k)=>push(k));b.forEach((v,k)=>push(k));
+  ks.sort((p,q)=>{
+    const sp=p.split(':'),sq=q.split(':');
+    return KORD[sp[0]]-KORD[sq[0]]||(+sq[1])-(+sp[1]);
+  });
+  const out=[];
+  ks.forEach(kk=>{
+    const sp=kk.split(':'),k=sp[0],val=+sp[1];
+    const pn=a?(a.get(kk)||0):0,cn=b.get(kk)||0,n=Math.max(pn,cn);
+    for(let i=0;i<n;i++){
+      const ghost=i>=cn,hl=!ghost&&i>=pn;
+      out.push({k,val,ghost,hl});
+    }
+  });
+  return out;
+}
+function applyDim(items,dim){
+  const out=items.map(it=>({k:it.k,val:it.val,ghost:it.ghost,hl:it.hl}));
+  for(let i=out.length-1;i>=0;i--){
+    if(out[i].k===dim.k&&out[i].val===dim.val&&!out[i].ghost){out[i].ghost=true;break;}
+  }
+  return out;
+}
+function itemSize(it,s){
+  const d=DIMS[it.k]||DIMS.u;
+  let w=d[0];
+  if((it.k==='u'||it.k==='g')&&it.val>=10)w+=10;
+  return[w*s,d[1]*s];
+}
+function layoutPan(items,cx,base,W,H){
+  const build=s=>{
+    const rows=[];let row=[],rw=0,rh=0;
+    for(const it of items){
+      const sz=itemSize(it,s),w=sz[0]+6,h=sz[1];
+      if(row.length&&rw+w>W){rows.push({row,rh});row=[];rw=0;rh=0;}
+      row.push({it,w,h});rw+=w;rh=Math.max(rh,h);
+    }
+    if(row.length)rows.push({row,rh});
+    return rows;
+  };
+  let s=1,rows=build(s);
+  const tall=rs=>rs.reduce((a,r)=>a+r.rh,0)+6*Math.max(0,rs.length-1);
+  while(tall(rows)>H&&s>0.28){s*=0.88;rows=build(s);}
+  const out=[];let yb=base;
+  for(const r of rows){
+    const rw=r.row.reduce((a,q)=>a+q.w,0);let x=cx-rw/2;
+    for(const q of r.row){
+      out.push({k:q.it.k,val:q.it.val,ghost:q.it.ghost,hl:q.it.hl,x:x+3,y:yb-q.h,w:q.w-6,h:q.h,base:yb});
+      x+=q.w;
+    }
+    yb-=r.rh+6;
+  }
+  return out;
+}
+function itemMarkup(it,x,y,w,h,label,attrs){
+  const k=it.k,cx=x+w/2,v=it.val;let g='',name='';
+  if(k==='b'||k==='nb'){
+    const body=k==='b'?'#c98f4a':'#9b8ec9',edge=k==='b'?'#a8742f':'#5b4b8a',tie=k==='b'?'#a8742f':'#5b4b8a';
+    const txt=(k==='b'?'':MINUS)+label;
+    name=tr(k==='b'?'n_b':'n_nb');
+    g='<polygon points="'+(cx-w*0.15)+','+(y+h*0.22)+' '+(cx+w*0.15)+','+(y+h*0.22)+' '+(cx+w*0.08)+','+y+' '+(cx-w*0.08)+','+y+'" fill="'+tie+'"/>'+
+      '<rect x="'+(x+w*0.07)+'" y="'+(y+h*0.2)+'" width="'+(w*0.86)+'" height="'+(h*0.78)+'" rx="'+(h*0.22)+'" fill="'+body+'" stroke="'+edge+'" stroke-width="2"/>'+
+      '<text x="'+cx+'" y="'+(y+h*0.72)+'" text-anchor="middle" font-size="'+(h*0.46)+'" font-weight="700" fill="#fff" stroke="'+edge+'" stroke-width="0.8" paint-order="stroke" font-family="Georgia,serif">'+txt+'</text>';
+  }else if(k==='u'){
+    name=tr('n_u',[v]);
+    g='<rect x="'+(x+2)+'" y="'+(y+2)+'" width="'+(w-4)+'" height="'+(h-4)+'" rx="4" fill="#7f8c9a" stroke="#1f4e79" stroke-width="2"/>'+
+      '<text x="'+cx+'" y="'+(y+h*0.7)+'" text-anchor="middle" font-size="'+(h*(v>=10?0.42:0.55))+'" font-weight="700" fill="#fff" stroke="#1f4e79" stroke-width="0.6" paint-order="stroke">'+v+'</text>';
+  }else{
+    name=tr('n_g',[v]);
+    g='<ellipse cx="'+cx+'" cy="'+(y+h*0.36)+'" rx="'+(w*0.4)+'" ry="'+(h*0.36)+'" fill="#e74c3c" stroke="#922b21" stroke-width="2"/>'+
+      '<polygon points="'+(cx-3)+','+(y+h*0.74)+' '+(cx+3)+','+(y+h*0.74)+' '+cx+','+(y+h*0.68)+'" fill="#922b21"/>'+
+      '<text x="'+cx+'" y="'+(y+h*0.43)+'" text-anchor="middle" font-size="'+(h*(v>=10?0.24:0.28))+'" font-weight="700" fill="#fff">'+MINUS+v+'</text>';
+  }
+  return '<g '+(attrs||'')+'><title>'+name+'</title>'+g+'</g>';
+}
+function drawScene(g,s,o){
+  const th=o.angle*Math.PI/180,P={x:450,y:95},Lh=270,S=200,W=o.W||{u:1,g:1};
+  const ends=[
+    {side:'L',x:P.x-Lh*Math.cos(th),y:P.y+Lh*Math.sin(th),d:s.L},
+    {side:'R',x:P.x+Lh*Math.cos(th),y:P.y-Lh*Math.sin(th),d:s.R}];
+  let out='<rect x="395" y="478" width="110" height="14" rx="5" fill="#3b3b3d"/>'+
+          '<polygon points="450,95 422,478 478,478" fill="#00a083"/>';
+  let strings='',pans='',items='';
+  for(const e of ends){
+    const trayY=e.y+S;
+    strings+='<line x1="'+e.x+'" y1="'+e.y+'" x2="'+(e.x-150)+'" y2="'+trayY+'" stroke="#3b3b3d" stroke-width="2"/>'+
+             '<line x1="'+e.x+'" y1="'+e.y+'" x2="'+(e.x+150)+'" y2="'+trayY+'" stroke="#3b3b3d" stroke-width="2"/>';
+    pans+='<path d="M'+(e.x-155)+' '+trayY+' L'+(e.x+155)+' '+trayY+' L'+(e.x+120)+' '+(trayY+16)+' L'+(e.x-120)+' '+(trayY+16)+' Z" fill="#00a4b7" stroke="#3b3b3d" stroke-width="2"/>';
+    let lst=viewList(o.prev?o.prev[e.side]:null,e.d,W);
+    if(o.dim)lst=applyDim(lst,o.dim);
+    const lay=layoutPan(lst,e.x,trayY,290,190);
+    for(const it of lay){
+      if(it.k==='g'&&!it.ghost){const cx=it.x+it.w/2;strings+='<line x1="'+cx+'" y1="'+(it.y+it.h*0.72)+'" x2="'+cx+'" y2="'+trayY+'" stroke="#3b3b3d" stroke-width="1"/>';}
+      const cls=it.ghost?'gh':('item'+(it.hl?' hl':''));
+      const data=it.ghost?'':' data-s="'+e.side+'" data-t="'+it.k+'" data-v="'+it.val+'"';
+      items+=itemMarkup(it,it.x,it.y,it.w,it.h,o.label,'class="'+cls+'"'+data);
+    }
+  }
+  out+=strings+'<line x1="'+ends[0].x+'" y1="'+ends[0].y+'" x2="'+ends[1].x+'" y2="'+ends[1].y+'" stroke="#3b3b3d" stroke-width="12" stroke-linecap="round"/>'+
+     '<circle cx="450" cy="95" r="14" fill="#afcb37" stroke="#3b3b3d" stroke-width="3"/>'+pans+items;
+  g.innerHTML=out;
+}
+/* ================= APLICACION ================= */
+const MODOS=['','traduce','construye','resuelve','escribe','atajo','problema-facil','problema-dificil'];
+const SOLS=['mix','pos','zero','neg'];
+const TABDEF=[
+ {id:1,kind:'reto',reto:1,key:'t_r1'},
+ {id:2,kind:'reto',reto:2,key:'t_r2'},
+ {id:3,kind:'ex',mode:1,key:'t1'},
+ {id:4,kind:'ex',mode:2,key:'t2'},
+ {id:5,kind:'ex',mode:3,key:'t3'},
+ {id:6,kind:'paper',key:'t4'},
+ {id:7,kind:'short',key:'t5'},
+ {id:9,kind:'wb',key:'t_wb'},
+ {id:8,kind:'free',key:'t6'}
+];
+const EXTABS=[3,4,5];
+const FREE={mode:1,lvl:1,sol:'mix'};
+let EX={},TAB={},SEND={},RETO={},exCount=0,curTab=1,drag=null;
+let started=false,student=null,queue=[],sending=false,syncState='idle',timerOn=false,flushP=null;
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+function shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function ssGet(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+function ssSet(k,v){try{if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){}}
+function loadQueue(){try{queue=JSON.parse(lsGet('bal_queue')||'[]')||[];if(!Array.isArray(queue))queue=[];}catch(e){queue=[];}}
+function saveQueue(){lsSet('bal_queue',JSON.stringify(queue));}
+function fillGroups(){
+  const s=$('lgGrp'),cur=s.value;
+  s.innerHTML='<option value="">'+tr('grp_ph')+'</option>'+GRUPOS[L].map(g=>'<option value="'+g+'">'+g+'</option>').join('');
+  if(cur&&GRUPOS[L].indexOf(cur)>=0)s.value=cur;
+  fillAlum();
+}
+function fillAlum(){
+  const r=ROSTER[$('lgGrp').value],s=$('lgAlum'),cur=s.value;
+  s.innerHTML='<option value="">'+tr('alum_ph')+'</option>'+(r||[]).map((a,i)=>'<option value="'+i+'">'+a[0]+', '+a[1]+'</option>').join('');
+  if(r&&cur!==''&&r[+cur])s.value=cur;
+}
+function slugId(ap,nom){
+  const cl=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').trim().split(/\s+/).filter(Boolean);
+  return ((cl(nom)[0]||'x')+'.'+(cl(ap).join('-')||'x')).slice(0,40);
+}
+function applyI18n(){
+  document.documentElement.lang=(L==='eu')?'eu':'es';
+  document.title=tr('title');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=tr(el.getAttribute('data-i18n'));});
+  $('langBtn').textContent=tr('lang_btn');$('langBtn').title=tr('lang_title');
+  $('privBox').innerHTML=tr('priv');$('privBox').hidden=!CONFIG.ENDPOINT;
+  $('lgChkRow').hidden=!CONFIG.ENDPOINT;
+  const dm=$('lgDom');if(dm)dm.textContent=CONFIG.CORREO;
+  fillGroups();
+}
+function setLang(l){
+  L=(l==='eu')?'eu':'es';lsSet('bal_lang',L);
+  applyI18n();$('lgErr').hidden=true;updateWho();updateSync();
+  if(student&&TAB[3])buildApp();
+}
+function doLogin(ev){
+  if(ev&&ev.preventDefault)ev.preventDefault();
+  const grp=$('lgGrp').value,r=ROSTER[grp],i=$('lgAlum').value;
+  if(!grp){setFbLogin(tr('v_grp'));$('lgGrp').focus();return;}
+  if(!r||i===''||!r[+i]){setFbLogin(tr('v_alum'));$('lgAlum').focus();return;}
+  const id=$('lgMail').value.trim().toLowerCase().split('@')[0].replace(/\s+/g,'');
+  if(!/^[\p{L}\p{N}._\-]{1,40}$/u.test(id)){setFbLogin(tr('v_mail'));$('lgMail').focus();return;}
+  if(CONFIG.ENDPOINT&&!$('lgChk').checked){setFbLogin(tr('v_chk'));$('lgChk').focus();return;}
+  const ap=r[+i][0].trim(),nom=r[+i][1].trim();
+  $('lgErr').hidden=true;
+  started=true;student={ap,nom,grp,id,mail:id+CONFIG.CORREO};
+  ssSet('bal_student',JSON.stringify(student));
+  showApp();track('inicio','\u2014','',null);flush();
+}
+function setFbLogin(t){const e=$('lgErr');e.textContent=t;e.hidden=false;}
+function doLogout(){
+  flush();student=null;started=false;
+  ssSet('bal_student',null);ssSet('bal_started',null);ssSet('bal_tab',null);ssSet('bal_free',null);ssSet('bal_wb',null);ssSet('bal_ans',null);
+  TAB={};SEND={};EX={};RETO={};WBS={};ANS=[];
+  $('lgGrp').selectedIndex=0;fillAlum();$('lgChk').checked=false;
+  const mi=$('lgMail');if(mi)mi.value='';
+  showApp();
+}
+function showApp(){
+  $('landing').hidden=started;$('hdr').hidden=!started;
+  $('login').hidden=!started||!!student||!CONFIG.LOGIN;$('app').hidden=!student;
+  $('logout').hidden=!(student&&!student.anon);$('syncbar').hidden=!(student&&CONFIG.ENDPOINT&&!student.anon);
+  $('pdfBtn').hidden=!student;
+  updateWho();updateSync();
+  if(student&&!TAB[3])initAll();
+}
+function pickLang(l){
+  started=true;ssSet('bal_started','1');setLang(l);
+  if(!CONFIG.LOGIN){
+    student={ap:'',nom:'',grp:'',id:'',mail:'',anon:true,test:true};
+    ssSet('bal_student',JSON.stringify(student));
+    showApp();return;
+  }
+  showApp();const f=$('lgGrp');if(f&&f.focus)f.focus();
+}
+function updateWho(){
+  const w=$('who');
+  const show=!!(student&&!student.anon);
+  w.hidden=!show;w.textContent=show?tr('who',[student.ap,student.nom,student.grp]):'';
+}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8);}
+function track(evento,resultado,detalle,ex){
+  if(!student||!CONFIG.ENDPOINT||student.anon)return;
+  const row=[uid(),new Date().toISOString(),student.mail,student.ap,student.nom,student.grp,L,
+    ex?((ex.free?'libre-':'')+MODOS[ex.mode]):'',ex?ex.lvl:'',ex?ex.seed:'',ex?fmtState(ex.task):'',
+    evento,resultado,String(detalle==null?'':detalle).slice(0,200),'',ex?ex.steps:''];
+  queue.push(row);saveQueue();if(queue.length>=5)flush();ensureTimer();
+  updateSync();
+}
+function ensureTimer(){
+  if(timerOn||typeof setInterval!=='function')return;timerOn=true;
+  setInterval(()=>{if(queue.length&&!sending)flush();},6000);
+}
+function updateSync(){
+  const bar=$('syncbar');if(!bar)return;
+  let t='';
+  if(CONFIG.ENDPOINT){
+    if(sending)t=tr('s_sending');
+    
+    
+    else if(syncState==='unconf')t=tr('s_unconf');
+    else if(syncState==='ok')t=tr('s_ok');
+  }
+  $('syncTxt').textContent=t;
+  $('retry').hidden=true;
+}
+async function postBatch(batch){
+  const body=JSON.stringify({token:CONFIG.TOKEN,rows:batch});
+  const hdr={'Content-Type':'text/plain;charset=utf-8'};
+  let resp;
+  try{resp=await fetch(CONFIG.ENDPOINT,{method:'POST',headers:hdr,body,redirect:'follow'});}
+  catch(e){
+    await fetch(CONFIG.ENDPOINT,{method:'POST',mode:'no-cors',headers:hdr,body});
+    return'unconf';
+  }
+  let j=null;try{j=await resp.json();}catch(e){return'rej';}
+  return(j&&j.ok)?'ok':'rej';
+}
+function flush(){
+  if(flushP)return flushP;
+  if(!CONFIG.ENDPOINT||!queue.length)return Promise.resolve();
+  flushP=(async()=>{
+    sending=true;updateSync();
+    try{
+      while(queue.length){
+        const batch=queue.slice(0,25);
+        const r=await postBatch(batch);
+        if(r==='rej'){syncState='rej';break;}
+        queue.splice(0,batch.length);saveQueue();syncState=r;
+      }
+    }catch(e){syncState='fail';}
+    sending=false;flushP=null;updateSync();
+  })();
+  return flushP;
+}
+/* ----- ejercicios ----- */
+function rndTask(lvl,sol){
+  const seed=1+Math.floor(Math.random()*9000);
+  const g=gen(lvl,seed,sol);
+  return{task:{L:{x:g.a,c:g.b},R:{x:g.c,c:g.d},X:g.x},seed:seed+'-'+sol};
+}
+function makeEx(mode,lvl,sol,free,tk){
+  let task,seed,prob=null;
+  if(mode>=6){
+    const s=1+Math.floor(Math.random()*9000);
+    prob=genProb(mode===7?'c':'e',s);seed=s+'-p';
+    task={L:{x:1,c:0},R:{x:0,c:prob.a[0]},X:prob.a[0]};
+  }
+  else if(mode>=4){const s=1+Math.floor(Math.random()*9000);task=genW(lvl,s);seed=s+'-w';}
+  else{const t=tk||rndTask(lvl,sol);task=t.task;seed=t.seed;}
+  const ex={id:++exCount,mode,free:!!free,lvl,content:sol,seed,task,prob,psent:false,
+    built:{L:{x:0,c:0},R:{x:0,c:0}},st3:clone(task),hist:[],W:{u:1,g:1},
+    logArr:[{parts:[{key:'l_init'}],state:clone(task)}],
+    wlines:[{L:clone(task.L),R:clone(task.R),d:null}],
+    angle:0,anim:null,locked:false,checked:false,result:'',answer:'',fbs:{main:null,v:null},
+    steps:0,solvedLogged:false,showSol:false,dimK:null,el:null};
+  EX[ex.id]=ex;
+  return ex;
+}
+function pickSet(mode){
+  const out=[],seen=new Set();
+  for(let lvl=1;lvl<=4;lvl++){
+    shuf(SOLS.slice()).slice(0,2).forEach(sol=>{
+      let tk,t=0;
+      do{tk=rndTask(lvl,sol);t++;}while(seen.has(fmtInt(tk.task))&&t<20);
+      seen.add(fmtInt(tk.task));
+      out.push(makeEx(mode,lvl,sol,false,tk));
+    });
+  }
+  return out;
+}
+function newReto(){return{eq:'',num:'',txt:'',fb1:null,fb2:null,ok1:false,ok2:false,sent:false,warned:false,sfb:null};}
+function initAll(){
+  EX={};TAB={};SEND={};RETO={1:newReto(),2:newReto()};
+  try{const f=JSON.parse(ssGet('bal_free')||'null');if(f&&f.mode)Object.assign(FREE,f);}catch(e){}
+  TAB[3]=pickSet(1);TAB[4]=pickSet(2);TAB[5]=pickSet(3);
+  TAB[8]=[makeEx(FREE.mode,freeLvl(),'mix',true)];
+  EXTABS.forEach(n=>SEND[n]={});
+  const savedTab=+ssGet('bal_tab');
+  curTab=(savedTab>=1&&savedTab<=9)?savedTab:1;
+  buildApp();
+}
+/* ----- construccion de la interfaz ----- */
+function toolbarHTML(){
+  const opt=(v,k,cur)=>'<option value="'+v+'"'+(String(cur)===String(v)?' selected':'')+'>'+tr(k)+'</option>';
+  return '<div class="card toolbar">'+
+    '<label><span>'+tr('act')+'</span><select class="fmode">'+opt(1,'ac1',FREE.mode)+opt(2,'ac2',FREE.mode)+opt(3,'ac3',FREE.mode)+opt(4,'ac4',FREE.mode)+opt(5,'ac5',FREE.mode)+opt(6,'ac6',FREE.mode)+opt(7,'ac7',FREE.mode)+'</select></label>'+
+    '<label><span>'+tr('lvl')+'</span><select class="flvl">'+opt(1,'lv1',FREE.lvl)+opt(2,'lv2',FREE.lvl)+opt(3,'lv3',FREE.lvl)+opt(4,'lv4',FREE.lvl)+'</select></label>'+
+    '<label><span>'+tr('sol')+'</span><select class="fsol">'+opt('mix','so_mix',FREE.sol)+opt('pos','so_pos',FREE.sol)+opt('zero','so_zero',FREE.sol)+opt('neg','so_neg',FREE.sol)+'</select></label>'+
+    '<button type="button" class="fnew">'+tr('btn_new')+'</button></div>';
+}
+function retoPaneHTML(n){
+  return '<div class="card reto" data-r="'+n+'">'+
+   '<div class="rstat">'+tr('r'+n+'_txt')+'</div>'+
+   '<div class="row"><label class="rq">'+tr('r'+n+'_q1')+'<input type="text" class="rq1 eqin" placeholder="'+tr('r'+n+'_ph1')+'" autocomplete="off"><span class="eqbig eqprev" aria-hidden="true"></span></label><button type="button" class="rchk1">'+tr('btn_check')+'</button></div>'+
+   '<div class="fb rfb1" hidden aria-live="polite"></div>'+
+   '<div class="row"><label class="rq">'+tr('r'+n+'_q2')+'<input type="text" class="rq2" placeholder="'+tr('r'+n+'_ph2')+'" autocomplete="off"></label><button type="button" class="rchk2">'+tr('btn_check')+'</button></div>'+
+   '<div class="fb rfb2" hidden aria-live="polite"></div>'+
+   '<div class="row col"><label class="rq">'+tr('r'+n+'_q3')+'<textarea class="rq3" rows="3"></textarea></label><small>'+tr('r_note')+'</small></div>'+
+   (CONFIG.LOGIN?'<div class="sendbox" style="margin-top:10px"><button type="button" class="sendr" data-r="'+n+'">'+tr('btn_send')+'</button><div class="fb rsfb" hidden aria-live="polite"></div></div>':'')+
+  '</div>';
+}
+function head(t){
+  const k=t.kind==='reto'?('t_r'+t.reto):t.key;
+  const sk=t.kind==='reto'?('s_r'+t.reto):(t.key==='t_wb'?'s_wb':('s'+t.key.slice(1)));
+  return '<h2 style="margin:.2em 0 0">'+tr(k)+'</h2><p class="sub">'+tr(sk)+'</p>';
+}
+function paperHTML(t){
+  const ex=[1,2,3,4].map(n=>'<article class="wex">'+PBHTML(n)+'</article>').join('');
+  return '<div class="card">'+head(t)+'<div class="mission fb q" style="margin:0 0 4px">'+tr('pb_intro')+'</div>'+
+    '<div class="fb warn">'+tr('pb_tip')+'</div>'+ex+'</div>';
+}
+/* ---- el atajo ---- */
+const SHC={
+ 1:{bal:['x + 11 = 4','x + 11 - 11 = 4 - 11','x = 4 - 11','x = -7'],sho:['x + 11 = 4','x = 4 - 11','x = -7'],mv:'+ 11 \u2192 \u2212 11'},
+ 2:{bal:['x - 7 = 5','x - 7 + 7 = 5 + 7','x = 5 + 7','x = 12'],sho:['x - 7 = 5','x = 5 + 7','x = 12'],mv:'\u2212 7 \u2192 + 7'},
+ 3:{bal:['4x = -24','4x/4 = -24/4','x = -24/4','x = -6'],sho:['4x = -24','x = -24/4','x = -6'],mv:'\u00b7 4 \u2192 \u00f7 4'},
+ 4:{bal:['x/5 = -3','x/5 \u00b7 5 = -3 \u00b7 5','x = -3 \u00b7 5','x = -15'],sho:['x/5 = -3','x = -3 \u00b7 5','x = -15'],mv:'\u00f7 5 \u2192 \u00b7 5'}
+};
+function shLines(a){return a.map(l=>'<div class="stepE">'+mathHTML(l)+'</div>').join('');}
+function SHHTML(n){
+  const d=SHC[n];
+  return '<h3>'+tr('sh_t'+n)+' <span class="mv">'+d.mv+'</span></h3>'+
+    '<div class="cmp"><div class="bal0"><h4>'+tr('sh_bal')+'</h4>'+shLines(d.bal)+'</div>'+
+    '<div class="sho"><h4>'+tr('sh_sho')+'</h4>'+shLines(d.sho)+'</div></div>'+
+    '<div class="rule">'+tr('sh_r'+n)+'</div>'+
+    '<div class="idea"><b>'+tr('sh_why')+'</b> '+tr('sh_w'+n)+'</div>';
+}
+function shortHTML(t){
+  const ex=[1,2,3,4].map(n=>'<article class="wex">'+SHHTML(n)+'</article>').join('');
+  return '<div class="card">'+head(t)+'<div class="mission fb q" style="margin:0 0 4px">'+tr('sh_intro')+'</div>'+
+    ex+'<div class="fb bad">'+tr('sh_warn')+'</div><div class="fb q">'+tr('sh_try')+'</div></div>';
+}
+function paneHTML(t){
+  if(t.kind==='wb')return wbPaneHTML(t);
+  if(t.kind==='paper')return paperHTML(t);
+  if(t.kind==='short')return shortHTML(t);
+  if(t.kind==='reto')return '<div class="card">'+head(t)+'</div>'+retoPaneHTML(t.reto);
+  let h='<div class="card">'+head(t)+'</div>';
+  if(t.kind==='free')h+=toolbarHTML();
+  h+='<div class="card mission" id="mis'+t.id+'"></div><div class="exgrid'+(t.kind==='free'?' one':'')+'" id="list'+t.id+'"></div>';
+  if(t.kind==='ex'&&CONFIG.LOGIN)h+='<div class="card sendbox"><button type="button" class="send" data-tab="'+t.id+'">'+tr('btn_send')+'</button><div class="fb" id="sfb'+t.id+'" hidden aria-live="polite"></div></div>';
+  return h;
+}
+/* ---- papel y boli ---- */
+const PB={
+ 1:{eq:'x - 7 = 5',rows:[['x - 7','5',null],['x - 7 + 7','5 + 7',['pb_opadd','7']],['x','12',null]],chk:'12 - 7 = 5'},
+ 2:{eq:'x + 11 = 4',rows:[['x + 11','4',null],['x + 11 - 11','4 - 11',['pb_opsub','11']],['x','-7',null]],chk:'-7 + 11 = 4'},
+ 3:{eq:'x/5 = -3',rows:[['x/5','-3',null],['x/5 \u00b7 5','-3 \u00b7 5',['pb_opmul','5']],['x','-15',null]],chk:'-15/5 = -3'},
+ 4:{eq:'4x = -24',rows:[['4x','-24',null],['4x/4','-24/4',['pb_opdiv','4']],['x','-6',null]],chk:'4 \u00b7 (-6) = -24'}
+};
+function PBHTML(n){
+  const d=PB[n];
+  const rows=d.rows.map(r=>
+    '<tr><td class="eqc">'+mathHTML(r[0])+'</td><td class="eqs">=</td><td class="eqr">'+mathHTML(r[1])+'</td>'+
+    '<td class="opc">'+(r[2]?'<span class="opx">'+tr(r[2][0],[r[2][1]])+'</span>':'')+'</td></tr>').join('');
+  return '<h3>'+tr('pb_t'+n)+' \u00b7 <span class="eqbig">'+mathHTML(d.eq)+'</span></h3>'+
+    '<div class="idea">'+tr('pb_i'+n)+'</div><table class="wtab">'+rows+'</table>'+
+    '<div class="ok">'+tr('pb_ch')+' '+mathHTML(d.chk)+' \u2705</div>';
+}
+function buildApp(){
+  $('tabs').innerHTML=TABDEF.map(t=>{
+    const sk=t.kind==='reto'?('s_r'+t.reto):(t.key==='t_wb'?'s_wb':('s'+t.key.slice(1)));
+    const k=t.kind==='reto'?('t_r'+t.reto):t.key;
+    return '<button class="tab" id="t_'+t.id+'" type="button" title="'+tr(sk)+'">'+tr(k)+'</button>';
+  }).join('');
+  $('panes').innerHTML=TABDEF.map(t=>'<section id="pane'+t.id+'">'+paneHTML(t)+'</section>').join('');
+  TABDEF.forEach(t=>{
+    const m=$('mis'+t.id);
+    if(m)m.textContent=tr('m'+(t.kind==='free'?FREE.mode:t.mode));
+    if(t.kind==='reto')initReto(t.reto);
+    else if(t.kind==='ex'||t.kind==='free')buildList(t.id);
+  });
+  EXTABS.forEach(showSendFb);
+  document.querySelectorAll('#app .eqin').forEach(eqPreview);
+  if($('pane9'))wbRender();
+  freeToolVis();
+  setTab(curTab);
+}
+function setTab(n){
+  curTab=n;
+  ssSet('bal_tab',String(n));
+  TABDEF.forEach(t=>{
+    const b=$('t_'+t.id),p=$('pane'+t.id);
+    if(b)b.classList.toggle('on',t.id===n);
+    if(p)p.hidden=t.id!==n;
+  });
+  window.scrollTo(0,0);
+}
+function freeToolVis(){
+  const p=$('pane8');if(!p)return;
+  const prob=FREE.mode>=6;
+  ['.flvl','.fsol'].forEach(sel=>{const el=p.querySelector(sel);if(el&&el.parentElement)el.parentElement.style.display='none';});
+}
+function freeLvl(){return 1+Math.floor(Math.random()*4);}
+function newFree(){
+  if(TAB[8])TAB[8].forEach(e=>{delete EX[e.id];if(e.anim)cancelAnimationFrame(e.anim);});
+  TAB[8]=[makeEx(FREE.mode,freeLvl(),'mix',true)];
+  buildList(8);
+  const m=$('mis8');if(m)m.textContent=tr('m'+FREE.mode);
+  freeToolVis();
+}
+/* ----- tarjetas ----- */
+function labelOf(ex){return ex.mode===3?'?':'x';}
+function curState(ex){return ex.mode===1?ex.task:ex.mode===2?ex.built:ex.st3;}
+function targetAngle(ex){
+  if(ex.mode!==2)return 0;
+  const s=ex.built;
+  const d=(s.L.x*ex.task.X+s.L.c)-(s.R.x*ex.task.X+s.R.c);
+  if(Math.abs(d)<1e-9)return 0;
+  return Math.sign(d)*Math.min(11,3+Math.abs(d)*1.1);
+}
+function lastChange(ex){
+  if(ex.mode!==3||ex.logArr.length<2)return null;
+  const e=ex.logArr[ex.logArr.length-1];
+  return{L:e.prev.L,R:e.prev.R};
+}
+function tokIcon(k,val,label){
+  const sz=itemSize({k,val},1);
+  return '<svg class="grab" viewBox="0 0 '+sz[0]+' '+sz[1]+'" width="'+Math.round(sz[0]*1.15)+'" height="'+Math.round(sz[1]*1.15)+'" aria-hidden="true">'+itemMarkup({k,val},0,0,sz[0],sz[1],label,'')+'</svg>';
+}
+function tokCap(k,val){return(k==='u'||k==='g')?tr('tk_'+k)+' '+(k==='g'?MINUS:'')+val:tr('tk_'+k);}
+function tokHTML(ex,k,label){
+  const sack=(k==='b'||k==='nb'),val=sack?1:ex.W[k];
+  const box=sack?'<span>'+tokCap(k,val)+'</span>':
+    '<input type="number" class="nsel" data-t="'+k+'" min="1" max="99" step="1" value="'+val+'" aria-label="'+tokCap(k,val)+'">';
+  return '<div class="tok" data-t="'+k+'" data-v="'+val+'" tabindex="0" role="button" aria-label="'+tokCap(k,val)+'">'+tokIcon(k,val,label)+box+'</div>';
+}
+function shelfHTML(ex){
+  const lab=labelOf(ex);
+  return '<div class="shelf"><b>'+tr('shelf')+'</b>'+['b','nb','u','g'].map(k=>tokHTML(ex,k,lab)).join('')+
+    '<span class="wwrap">'+tr('w_hint')+'</span></div>';
+}
+function updateTok(ex,k){
+  const sh=ex.el&&ex.el.querySelector('.shelf');if(!sh)return;
+  const t=sh.querySelector('.tok[data-t="'+k+'"]');if(!t)return;
+  const val=ex.W[k],lab=labelOf(ex);
+  t.dataset.v=val;t.setAttribute('aria-label',tokCap(k,val));
+  const sv=t.querySelector('svg');
+  if(sv)sv.outerHTML=tokIcon(k,val,lab);
+  const inp=t.querySelector('.nsel');if(inp)inp.setAttribute('aria-label',tokCap(k,val));
+}
+function cardHTML(ex,n){
+  const m=ex.mode;
+  if(m>=6){
+    return '<div class="wbq" style="font-size:1.05rem">'+tr0(ex.prob.q)+'</div>'+
+      '<div class="row"><input type="text" class="pin" autocomplete="off" placeholder="'+tr('wb_ph')+'" aria-label="'+tr('wb_ph')+'">'+
+      '<button type="button" class="psend">'+tr('wb_send')+'</button></div>'+
+      '<div class="fb main" hidden aria-live="polite"></div>';
+  }
+  let h='';
+  if(!ex.free)h+='<h3 class="exn">'+tr('ex_n',[n])+'</h3>';
+  if(m===2)h+='<div class="target"><b class="eqbig">'+mathHTML(fmtInt(ex.task))+'</b></div>';
+  if(m>=4)h+='<div class="target"><b class="eqbig">'+mathHTML(fmtEqG(ex.task))+'</b></div><div class="goal">'+tr(m===5?'sh_goal':'esc_goal')+'</div>';
+  if(m<=3)h+='<div class="stage"><svg class="bal'+(m>=2?' edit':'')+'" viewBox="0 0 900 500" role="img"><g class="scene"></g>'+
+     '<rect class="dz dzL" x="4" y="4" width="442" height="492" rx="14" style="display:none"/>'+
+     '<rect class="dz dzR" x="454" y="4" width="442" height="492" rx="14" style="display:none"/></svg></div><p class="sr desc"></p>';
+  if(m===1){
+    h+='<div class="row"><input type="text" class="ans eqin" aria-label="'+tr('q1_lbl')+'" placeholder="'+tr('q1_ph')+'" autocomplete="off">'+
+       '<button type="button" class="chk">'+tr('btn_check')+'</button></div><div class="eqbig eqprev" aria-hidden="true"></div>';
+  }else if(m===2){
+    h+=shelfHTML(ex)+'<div class="row"><button type="button" class="chk">'+tr('btn_check')+'</button>'+
+       '<button type="button" class="clr ghost">'+tr('btn_clr')+'</button></div>';
+  }else if(m===3){
+    h+=shelfHTML(ex)+'<div class="row">'+
+       '<button type="button" class="undo ghost">'+tr('btn_undo')+'</button><button type="button" class="reset ghost">'+tr('btn_reset')+'</button></div>';
+  }else{
+    if(m===5)h+='<div class="fb warn">'+tr('sh_free')+'</div>';
+    h+='<div class="log wlog"></div>'+
+       '<div class="row"><label class="rq">'+tr(m===5?'sh_next':'esc_next')+'<input type="text" class="wans eqin" placeholder="'+tr(m===5?'sh_ph':'esc_ph')+'" autocomplete="off"><span class="eqbig eqprev" aria-hidden="true"></span></label>'+
+       '<button type="button" class="wchk">'+tr('btn_step')+'</button><button type="button" class="wundo ghost">'+tr('btn_undo')+'</button>'+
+       '<button type="button" class="wreset ghost">'+tr('btn_reset')+'</button></div>';
+  }
+  h+='<div class="fb main" hidden aria-live="polite"></div>';
+  if(m===2)h+='<div class="solview" hidden><b>'+tr('ex_sol')+'</b><div class="stage"><svg class="solsvg" viewBox="0 0 900 500" role="img"><g class="scene"></g></svg></div></div>';
+  if(m===3){
+    h+='<div class="log"></div>'+
+       '<div class="row vrow"><label>'+tr('vf_pre')+' <input type="text" class="vin" autocomplete="off"></label>'+
+       '<small>'+tr('vf_post')+'</small><button type="button" class="vchk">'+tr('btn_check')+'</button></div>'+
+       '<div class="fb vfb" hidden aria-live="polite"></div>';
+  }
+  return h;
+}
+function buildList(n){
+  const list=$('list'+n),arr=TAB[n];if(!list||!arr)return;
+  list.innerHTML=arr.map((ex,i)=>'<article class="card ex" data-id="'+ex.id+'">'+cardHTML(ex,i+1)+'</article>').join('');
+  arr.forEach(ex=>{ex.el=list.querySelector('[data-id="'+ex.id+'"]');initCard(ex);});
+}
+function initCard(ex){
+  if(ex.mode>=6){
+    const pi=ex.el.querySelector('.pin');if(pi){pi.value=ex.answer||'';pi.disabled=!!ex.psent;}
+    const pb=ex.el.querySelector('.psend');if(pb)pb.disabled=!!ex.psent;
+    showFb(ex,'main');return;
+  }
+  const a=ex.el.querySelector('.ans')||ex.el.querySelector('.vin')||ex.el.querySelector('.wans');
+  if(a)a.value=ex.answer||'';
+  ex.angle=targetAngle(ex);
+  refreshCard(ex);showFb(ex,'main');showFb(ex,'v');
+  if(ex.mode===3)renderLog(ex);
+  if(ex.mode>=4)renderWLog(ex);
+  if(ex.showSol)showSolView(ex);
+  draw(ex);
+}
+function refreshCard(ex){
+  const el=ex.el;if(!el)return;
+  el.classList.toggle('locked',!!ex.locked);
+  el.querySelectorAll('button,input,textarea').forEach(b=>{b.disabled=!!ex.locked;});
+}
+function setFb(ex,cls,get,html,w){w=w||'main';ex.fbs[w]={cls,get,html:!!html};showFb(ex,w);}
+function clearFb(ex,w){w=w||'main';ex.fbs[w]=null;showFb(ex,w);}
+function showFb(ex,w){
+  if(!ex.el)return;
+  const el=ex.el.querySelector(w==='v'?'.vfb':'.fb.main');if(!el)return;
+  const f=ex.fbs[w];
+  if(!f){el.hidden=true;el.textContent='';return;}
+  el.className='fb '+f.cls+(w==='v'?' vfb':' main');
+  const t=f.get();if(f.html)el.innerHTML=t;else el.textContent=t;
+  el.hidden=false;
+}
+function exTabKey(ex){
+  if(ex.free)return't6';
+  return ex.mode===1?'t1':ex.mode===2?'t2':ex.mode===3?'t3':'t6';
+}
+function resCode(res){return res==='correcto'?'ok':res==='equivalente'?'eq':'bad';}
+function lockEx(ex,res){ex.checked=true;ex.result=res;if(!ex.free)ex.locked=true;refreshCard(ex);}
+function solHTML(ex){return ex.free?'':'<br><b>'+tr('ex_sol')+'</b> <span class="eqbig">'+mathHTML(fmtInt(ex.task))+'</span>';}
+function solHTML2(ex){return ex.free?'':'<br><b>'+tr('ex_sol')+'</b> <span class="eqbig">'+mathHTML('x = '+ex.task.X)+'</span>';}
+function draw(ex){
+  if(!ex.el||ex.mode>=6)return;
+  const svg=ex.el.querySelector('.bal');if(!svg)return;
+  const s=curState(ex);
+  drawScene(svg.querySelector('.scene'),s,{angle:ex.angle,label:labelOf(ex),prev:lastChange(ex),dim:ex.dimK,W:ex.W});
+  const dsc=p=>[p.x>0?pl(p.x,'b'):'',p.x<0?pl(-p.x,'nb'):'',p.c?tr('a_w',[(p.c>0?'+':MINUS)+Math.abs(p.c)]):''].filter(Boolean).join(', ')||tr('empty');
+  const txt=tr('aria_L')+': '+dsc(s.L)+'. '+tr('aria_R')+': '+dsc(s.R)+'.';
+  svg.setAttribute('aria-label',txt);
+  const d=ex.el.querySelector('.desc');if(d)d.textContent=txt;
+}
+function render(ex){
+  if(ex.mode>=6)return;
+  const t=targetAngle(ex);
+  if(ex.anim){cancelAnimationFrame(ex.anim);ex.anim=null;}
+  const step=()=>{
+    const diff=t-ex.angle;
+    if(Math.abs(diff)<0.05){ex.angle=t;draw(ex);ex.anim=null;return;}
+    ex.angle+=diff*0.18;draw(ex);ex.anim=requestAnimationFrame(step);
+  };
+  step();
+}
+function showSolView(ex){
+  const sv=ex.el&&ex.el.querySelector('.solview');if(!sv)return;
+  sv.hidden=false;
+  drawScene(sv.querySelector('.scene'),ex.task,{angle:0,label:'x',prev:null,dim:null,W:{u:1,g:1}});
+}
+/* ----- registro de pasos con objetos ----- */
+function objName(k,val){return tr('o_'+k,[val]);}
+function symFor(k,val,sg){
+  if(k==='b')return(sg==='+'?'+ ':MINUS+' ')+'x';
+  if(k==='nb')return(sg==='+'?MINUS+' ':'+ ')+'x';
+  if(k==='u')return(sg==='+'?'+ ':MINUS+' ')+val;
+  return(sg==='+'?MINUS+' ':'+ ')+val;
+}
+function entryText(l,lang){return l.parts.map(p=>tr(p.key,p.args,lang)).join(' \u00b7 ');}
+function sideWithOp(p,e){
+  if(e.split)return'('+sidePlain(p)+') <mark class="chg">\u00f7 '+e.split+'</mark>';
+  return sidePlain(p)+' <mark class="chg">'+e.sym+'</mark>';
+}
+function eqWithOp(e){return sideWithOp(e.prev.L,e)+' = '+sideWithOp(e.prev.R,e);}
+function eqChanged(e){
+  const h=(a,b)=>({x:a.x!==b.x,c:a.c!==b.c});
+  return sideHTML(e.state.L,h(e.state.L,e.prev.L))+' = '+sideHTML(e.state.R,h(e.state.R,e.prev.R));
+}
+function renderLog(ex){
+  const lg=ex.el&&ex.el.querySelector('.log:not(.wlog)');if(!lg)return;
+  lg.innerHTML=ex.logArr.map((l,i)=>{
+    if(i===0)return '<div class="step"><div class="stepT">0. '+entryText(l)+'</div><div class="stepE">'+fmtInt(l.state)+'</div></div>';
+    const sy=l.split?'\u00f7 '+l.split:l.sym;
+    return '<div class="step"><div class="stepT">'+i+'. '+entryText(l)+' <span class="opx">'+sy+'</span></div>'+
+      '<div class="stepE">'+eqWithOp(l)+' <span class="arr">\u27f9</span> '+eqChanged(l)+'</div></div>';
+  }).join('');
+  lg.scrollTop=lg.scrollHeight;
+}
+/* ----- modo 1 ----- */
+function check1(ex){
+  if(ex.locked)return;
+  const raw=ex.el.querySelector('.ans').value;
+  let e;
+  try{e=parseEq(raw);}
+  catch(err){const msg=err.message;setFb(ex,'bad',()=>msg);track('traduce','error de escritura',raw,ex);return;}
+  if(e.vars.size===0){setFb(ex,'bad',()=>tr('f1_noletter'));track('traduce','sin letra',raw,ex);return;}
+  const tg={L:{a:ex.task.L.x,b:ex.task.L.c},R:{a:ex.task.R.x,b:ex.task.R.c}};
+  const j=judge(e,tg);ex.answer=raw;
+  let res;
+  if(j==='exact'||j==='swap'){res='correcto';setFb(ex,'ok',()=>'\u2714 '+tr('f1_ok'),true);}
+  else if(j==='equiv'){res='equivalente';setFb(ex,'warn',()=>tr('f1_equiv')+solHTML(ex),true);}
+  else{res='incorrecto';setFb(ex,'bad',()=>diag(e,tg,1)+solHTML(ex),true);}
+  track('traduce',res,raw,ex);
+  logAns(exTabKey(ex),tr('ex_n',[ex.id])+' \u00b7 '+fmtInt(ex.task),raw,resCode(res),fmtInt(ex.task));
+  lockEx(ex,res);
+}
+/* ----- modo 2 ----- */
+function tryAdd(q,k,val){
+  if(k==='b'){if(q.x>=8)return{ok:false,msg:'maxb'};q.x++;return{ok:true};}
+  if(k==='nb'){if(q.x<=-8)return{ok:false,msg:'maxb'};q.x--;return{ok:true};}
+  if(k==='u'){if(q.c+val>99)return{ok:false,msg:'maxu'};const note=q.c<0;q.c+=val;return{ok:true,note};}
+  if(q.c-val<-99)return{ok:false,msg:'maxg'};
+  const note=q.c>0;q.c-=val;return{ok:true,note};
+}
+function tryRemove(q,k,val){
+  if(k==='b'&&q.x>0){q.x--;return true;}
+  if(k==='nb'&&q.x<0){q.x++;return true;}
+  if(k==='u'&&q.c>=val){q.c-=val;return true;}
+  if(k==='g'&&q.c<=-val){q.c+=val;return true;}
+  return false;
+}
+function check2(ex){
+  if(ex.locked)return;
+  const b=ex.built;
+  const e={L:{a:b.L.x,b:b.L.c},R:{a:b.R.x,b:b.R.c}};
+  const tg={L:{a:ex.task.L.x,b:ex.task.L.c},R:{a:ex.task.R.x,b:ex.task.R.c}};
+  const mine=fmtInt(b);
+  if(!b.L.x&&!b.L.c&&!b.R.x&&!b.R.c){setFb(ex,'warn',()=>tr('f2_empty'));track('construye','vac\u00edo','',ex);return;}
+  const j=judge(e,tg);ex.answer=mine;
+  let res;
+  if(j==='exact'){res='correcto';setFb(ex,'ok',()=>'\u2714 '+tr('f2_ok'));}
+  else if(j==='swap'){res='correcto';setFb(ex,'ok',()=>'\u2714 '+tr('f2_swap'));}
+  else if(j==='equiv'){res='equivalente';setFb(ex,'warn',()=>tr('f2_equiv'));}
+  else{res='incorrecto';setFb(ex,'bad',()=>diag(e,tg,2));}
+  if(res!=='correcto'&&!ex.free){ex.showSol=true;showSolView(ex);}
+  track('construye',res,mine,ex);
+  logAns(exTabKey(ex),tr('ex_n',[ex.id])+' \u00b7 '+fmtInt(ex.task),mine,resCode(res),fmtInt(ex.task));
+  lockEx(ex,res);
+}
+/* ----- modo 3 ----- */
+function doOp(ex,k,val,sg){
+  if(ex.locked||ex.mode!==3)return;
+  if(['b','nb','u','g'].indexOf(k)<0)return;
+  val=+val||1;
+  const s=clone(ex.st3),sd=[s.L,s.R];
+  let err='';
+  if(k==='b'){
+    if(sg==='-'){if(sd.some(p=>p.x<1))err='er_b';else sd.forEach(p=>p.x-=1);}
+    else{if(sd.some(p=>p.x+1>8))err='er_b8';else sd.forEach(p=>p.x+=1);}
+  }else if(k==='nb'){
+    if(sg==='-'){if(sd.some(p=>p.x>-1))err='er_nb';else sd.forEach(p=>p.x+=1);}
+    else{if(sd.some(p=>p.x-1<-8))err='er_b8';else sd.forEach(p=>p.x-=1);}
+  }else if(k==='u'){
+    if(sg==='-'){if(sd.some(p=>p.c<val))err='er_u';else sd.forEach(p=>p.c-=val);}
+    else{if(sd.some(p=>p.c+val>99))err='maxu';else sd.forEach(p=>p.c+=val);}
+  }else{
+    if(sg==='-'){if(sd.some(p=>p.c>-val))err='er_g';else sd.forEach(p=>p.c+=val);}
+    else{if(sd.some(p=>p.c-val<-99))err='maxg';else sd.forEach(p=>p.c-=val);}
+  }
+  if(err){const e2=err;setFb(ex,'warn',()=>tr(e2,[val]));draw(ex);return;}
+  pushState(ex,s,{parts:[{key:sg==='-'?'l_rm':'l_add',args:[objName(k,val)]}],sym:symFor(k,val,sg)});
+}
+function pushState(ex,s,entry){
+  entry.prev=clone(ex.st3);entry.state=clone(s);
+  ex.hist.push(clone(ex.st3));ex.st3=s;
+  ex.logArr.push(entry);ex.steps++;
+  clearFb(ex);
+  track('paso','\u2014',entryText(entry,'es')+' ('+entry.sym+') \u2192 '+fmtInt(s),ex);
+  const sv=solvedVal(s),sn=solvedNeg(s);
+  if(sv!==null){
+    setFb(ex,'ok',()=>tr('solved'));
+    if(!ex.solvedLogged){ex.solvedLogged=true;track('resuelto','correcto','x = '+sv,ex);}
+  }else if(sn!==null){setFb(ex,'q',()=>tr('solved_neg'));}
+  renderLog(ex);draw(ex);
+}
+function undo(ex){
+  if(ex.locked||!ex.hist.length)return;
+  ex.st3=ex.hist.pop();ex.logArr.pop();clearFb(ex);
+  track('deshacer','\u2014','',ex);renderLog(ex);draw(ex);
+}
+function resetSteps(ex){
+  if(ex.locked)return;
+  ex.st3=clone(ex.task);ex.hist=[];ex.logArr=[{parts:[{key:'l_init'}],state:clone(ex.task)}];
+  clearFb(ex);renderLog(ex);draw(ex);
+}
+function contText(v){
+  const f=n=>String(Math.round(n*1000)/1000);
+  if(!Number.isInteger(v))return tr('cont_frac',[f(v)]);
+  if(v>0)return tr('cont_pos',[{n:v,k:'u'}]);
+  if(v<0)return tr('cont_neg',[{n:-v,k:'g'}]);
+  return tr('cont_zero');
+}
+function verifyAns(ex){
+  if(ex.locked)return;
+  const raw0=ex.el.querySelector('.vin').value;
+  const raw=String(raw0).trim().replace(/[\u2212\u2013\u2014]/g,'-').replace(',','.').replace(/^[A-Za-z]\s*=\s*/,'');
+  const v=Number(raw);
+  if(raw===''||!isFinite(v)){setFb(ex,'warn',()=>tr('v_num'),false,'v');return;}
+  const l=ex.task.L.x*v+ex.task.L.c,r=ex.task.R.x*v+ex.task.R.c;
+  const f=n=>String(Math.round(n*1000)/1000);
+  const txt=()=>tr('v_txt',[contText(v),f(l),f(r)]);
+  ex.answer=raw0;
+  const ok=Math.abs(l-r)<1e-9;
+  if(ok)setFb(ex,'ok',()=>'\u2714 '+txt()+tr('v_ok'),false,'v');
+  else setFb(ex,'bad',()=>'\u2718 '+txt()+tr('v_bad')+solHTML2(ex),true,'v');
+  track('verifica',ok?'correcto':'incorrecto','x = '+f(v),ex);
+  logAns(exTabKey(ex),tr('ex_n',[ex.id])+' \u00b7 '+fmtInt(ex.task),'x = '+f(v),ok?'ok':'bad','x = '+ex.task.X);
+  lockEx(ex,ok?'correcto':'incorrecto');
+}
+/* ----- modo 4: resolver escribiendo ----- */
+function renderWLog(ex){
+  const lg=ex.el&&ex.el.querySelector('.wlog');if(!lg)return;
+  lg.innerHTML=ex.wlines.map((l,i)=>
+    '<div class="step"><div class="stepE">'+(i+1)+'. '+mathHTML(fmtEqG(l))+'</div>'+
+    (l.d?'<div class="linedesc">'+tr(l.d.key,l.d.args)+'</div>':'')+'</div>').join('');
+  lg.scrollTop=lg.scrollHeight;
+}
+function describeStep(prev,cur){
+  const nr=(a,b)=>Math.abs(a-b)<1e-7;
+  const dLx=cur.L.x-prev.L.x,dRx=cur.R.x-prev.R.x,dLc=cur.L.c-prev.L.c,dRc=cur.R.c-prev.R.c;
+  if(nr(dLx,dRx)&&nr(dLc,dRc)){
+    if(nr(dLx,0)&&nr(dLc,0))return{same:true};
+    if(dLx<=1e-9&&dLc<=1e-9)return{key:'esc_sub',args:[fmtSideG({x:-dLx,c:-dLc})]};
+    return{key:'esc_add',args:[fmtSideG({x:dLx,c:dLc})]};
+  }
+  const comps=[[prev.L.x,cur.L.x],[prev.L.c,cur.L.c],[prev.R.x,cur.R.x],[prev.R.c,cur.R.c]];
+  let f=null;
+  for(const c of comps){if(Math.abs(c[0])>1e-9){f=c[1]/c[0];break;}}
+  if(f!==null&&Math.abs(f)>1e-9&&comps.every(c=>Math.abs(c[1]-f*c[0])<1e-7)){
+    const inv=1/f;
+    if(Math.abs(f)>=1-1e-9)return{key:'esc_mul',args:[numSigned(f)]};
+    if(Math.abs(inv-Math.round(inv))<1e-9)return{key:'esc_div',args:[numSigned(Math.round(inv))]};
+    return{key:'esc_mul',args:[numSigned(f)]};
+  }
+  return{key:'esc_gen',args:[]};
+}
+function checkStep(ex){
+  if(ex.locked)return;
+  const inp=ex.el.querySelector('.wans'),raw=inp.value;
+  let e;
+  try{e=parseEq(raw);}
+  catch(err){const msg=err.message;setFb(ex,'bad',()=>msg);track('escribe','error de escritura',raw,ex);return;}
+  if(e.vars.size===0){setFb(ex,'bad',()=>tr('esc_novar'));track('escribe','sin letra',raw,ex);return;}
+  const prev=ex.wlines[ex.wlines.length-1];
+  const cur={L:{x:e.L.a,c:e.L.b},R:{x:e.R.a,c:e.R.b}};
+  const p=prev.L.x-prev.R.x,q=prev.R.c-prev.L.c,p2=cur.L.x-cur.R.x,q2=cur.R.c-cur.L.c;
+  if(Math.abs(p2)<1e-9){setFb(ex,'bad',()=>tr('esc_novar'));track('escribe','pierde la x',raw,ex);return;}
+  if(Math.abs(p2*q-q2*p)>1e-6){
+    const sameL=Math.abs(cur.L.x-prev.L.x)<1e-9&&Math.abs(cur.L.c-prev.L.c)<1e-9;
+    const sameR=Math.abs(cur.R.x-prev.R.x)<1e-9&&Math.abs(cur.R.c-prev.R.c)<1e-9;
+    const key=(sameL!==sameR)?'esc_one':'esc_bad';
+    setFb(ex,'bad',()=>tr(key));track('escribe','paso incorrecto',raw,ex);return;
+  }
+  const d=describeStep(prev,cur);
+  if(d.same){setFb(ex,'warn',()=>tr('esc_same'));return;}
+  if(ex.mode===5)d.key='sh_'+d.key.slice(4);
+  ex.wlines.push({L:cur.L,R:cur.R,d:{key:d.key,args:d.args}});
+  ex.steps++;ex.answer=raw;inp.value='';eqPreview(inp);
+  renderWLog(ex);
+  track('escribe','paso',fmtEqG(cur),ex);
+  const sv=solvedVal(cur),sn=solvedNeg(cur);
+  if(sv!==null){
+    const l=ex.task.L.x*sv+ex.task.L.c,r=ex.task.R.x*sv+ex.task.R.c;
+    setFb(ex,'ok',()=>tr('esc_fin',[numSigned(sv)])+' '+tr('esc_chk',[numAbs(l),numAbs(r)]));
+    ex.answer='x = '+sv;
+    track('escribe','correcto','x = '+sv,ex);
+    logAns(ex.free?'t6':'t6',fmtEqG(ex.task),'x = '+numSigned(sv),'ok','x = '+numSigned(sv));
+    lockEx(ex,'correcto');
+  }else if(sn!==null){setFb(ex,'q',()=>tr('esc_neg'));}
+  else setFb(ex,'ok',()=>tr(d.key,d.args));
+}
+function undoStep(ex){
+  if(ex.locked||ex.wlines.length<2)return;
+  ex.wlines.pop();clearFb(ex);renderWLog(ex);
+}
+function resetWrite(ex){
+  if(ex.locked)return;
+  ex.wlines=[{L:clone(ex.task.L),R:clone(ex.task.R),d:null}];
+  const inp=ex.el.querySelector('.wans');if(inp){inp.value='';eqPreview(inp);}
+  clearFb(ex);renderWLog(ex);
+}
+/* ----- problemas en practica libre ----- */
+function sendProb(ex){
+  if(!ex||ex.mode<6||ex.psent)return;
+  const inp=ex.el.querySelector('.pin'),raw=inp.value;
+  if(!raw.trim()){setFb(ex,'warn',()=>tr('wb_empty'));return;}
+  const ok=wbHasAll(raw,ex.prob.a);
+  ex.answer=raw;ex.psent=true;ex.checked=true;ex.result=ok?'correcto':'incorrecto';
+  setFb(ex,ok?'ok':'bad',()=>tr(ok?'wb_ok':'wb_bad')+'<div style="margin-top:4px"><b>'+tr('wb_sol')+'</b> '+ex.prob.s+'</div>',true);
+  inp.disabled=true;
+  const b=ex.el.querySelector('.psend');if(b)b.disabled=true;
+  track(ex.mode===7?'problema complejo':'problema sencillo',ok?'correcto':'incorrecto',raw,ex);
+  logAns('t6',tr0(ex.prob.q),raw,ok?'ok':'bad',ex.prob.s);
+}
+/* ----- retos ----- */
+const RETOT={1:{x:15/0.7,int:22,prev:21},2:{x:14.53/0.51,int:29,prev:28}};
+function retoEl(n){return document.querySelector('.reto[data-r="'+n+'"]');}
+function initReto(n){
+  const el=retoEl(n),R=RETO[n];if(!el||!R)return;
+  el.querySelector('.rq1').value=R.eq||'';
+  el.querySelector('.rq2').value=R.num||'';
+  el.querySelector('.rq3').value=R.txt||'';
+  showRFb(n,1);showRFb(n,2);showRSend(n);
+  el.querySelectorAll('button,input,textarea').forEach(b=>{b.disabled=!!R.sent;});
+}
+function showRFb(n,i){
+  const el=retoEl(n);if(!el)return;
+  const f=RETO[n]['fb'+i],box=el.querySelector('.rfb'+i);
+  if(!f){box.hidden=true;box.innerHTML='';return;}
+  box.className='fb rfb'+i+' '+f.cls;box.innerHTML=f.txt;box.hidden=false;
+}
+function setRFb(n,i,cls,txt){RETO[n]['fb'+i]={cls,txt};showRFb(n,i);}
+function modelHTML(n){return '<br><b>'+tr('ex_sol')+'</b> '+tr('r'+n+'_model');}
+function rChkEq(n){
+  const el=retoEl(n),R=RETO[n];
+  const raw=el.querySelector('.rq1').value;R.eq=raw;
+  let e;
+  try{e=parseEq(raw);}catch(err){setRFb(n,1,'bad',err.message);return;}
+  if(e.vars.size===0){setRFb(n,1,'bad',tr('rq_novar'));return;}
+  const p=e.L.a-e.R.a,q=e.R.b-e.L.b;
+  if(Math.abs(p)<1e-9){setRFb(n,1,'bad',tr('r'+n+'_bad'));track('reto'+n+' ecuaci\u00f3n','incorrecto',raw,null);return;}
+  const xs=q/p,t=RETOT[n];
+  if(Math.abs(xs-t.x)<0.05){
+    R.ok1=true;setRFb(n,1,'ok',tr('rq_ok',[dec(xs)]));track('reto'+n+' ecuaci\u00f3n','correcto',raw,null);
+    if(!CONFIG.LOGIN)logAns('t_r'+n,tr('r'+n+'_q1'),raw,'ok','');
+  }else{setRFb(n,1,'bad',tr('r'+n+'_bad'));track('reto'+n+' ecuaci\u00f3n','incorrecto',raw,null);}
+}
+function rChkNum(n){
+  const el=retoEl(n),R=RETO[n];
+  const raw=el.querySelector('.rq2').value;R.num=raw;
+  const v=Number(String(raw).trim().replace(',','.'));
+  if(raw.trim()===''||!isFinite(v)){setRFb(n,2,'warn',tr('v_num'));return;}
+  const t=RETOT[n];
+  if(v===t.int){R.ok2=true;setRFb(n,2,'ok',tr('rn_ok')+modelHTML(n));track('reto'+n+' n\u00famero','correcto',raw,null);
+    if(!CONFIG.LOGIN)logAns('t_r'+n,tr('r'+n+'_q2'),raw,'ok',String(t.int));}
+  else if(Math.abs(v-t.x)<0.6&&!Number.isInteger(v)){setRFb(n,2,'warn',tr('rn_near',[dec(t.x)]));track('reto'+n+' n\u00famero','punto exacto',raw,null);}
+  else if(v===t.prev){setRFb(n,2,'warn',tr('rn_prev'));track('reto'+n+' n\u00famero','incorrecto',raw,null);}
+  else{setRFb(n,2,'bad',tr('rn_bad'));track('reto'+n+' n\u00famero','incorrecto',raw,null);}
+}
+function showRSend(n){
+  const el=retoEl(n);if(!el)return;
+  const R=RETO[n],box=el.querySelector('.rsfb'),btn=el.querySelector('.sendr');
+  if(!box||!btn)return;
+  btn.disabled=!!R.sent;
+  if(!R.sfb){box.hidden=true;return;}
+  box.className='fb rsfb '+R.sfb.cls;box.textContent=tr(R.sfb.key,R.sfb.args);box.hidden=false;
+}
+function sendReto(n){
+  const R=RETO[n],el=retoEl(n);if(!R||R.sent)return;
+  R.txt=el.querySelector('.rq3').value;
+  if((!R.ok1||!R.ok2)&&!R.warned){R.warned=true;R.sfb={cls:'warn',key:'send_missing',args:[[!R.ok1?'1':'',!R.ok2?'2':''].filter(Boolean).join(', ')]};showRSend(n);return;}
+  track('reto'+n+' entrega',R.ok1&&R.ok2?'correcto':'parcial','eq: '+R.eq+' | n: '+R.num+' | '+R.txt,null);
+  logAns('t_r'+n,tr('r'+n+'_q1'),R.eq,R.ok1?'ok':'bad','');
+  logAns('t_r'+n,tr('r'+n+'_q2'),R.num,R.ok2?'ok':'bad',String(RETOT[n].int));
+  logAns('t_r'+n,tr('r'+n+'_q3'),R.txt,'',tr('r'+n+'_model'));
+  R.sfb={cls:'q',key:'s_sending'};showRSend(n);
+  Promise.resolve(flush()).then(()=>{
+    if(!CONFIG.ENDPOINT){R.sent=true;R.sfb={cls:'warn',key:'send_practice'};}
+    else if(!queue.length&&syncState!=='rej'&&syncState!=='fail'){R.sent=true;R.sfb={cls:'ok',key:'send_ok'};}
+    else R.sfb={cls:'bad',key:'send_fail'};
+    showRSend(n);
+    if(R.sent)el.querySelectorAll('button,input,textarea').forEach(b=>{b.disabled=true;});
+  });
+}
+/* ----- entrega de pesta\u00f1as de ejercicios ----- */
+function showSendFb(n){
+  const S=SEND[n],el=$('sfb'+n),pane=$('pane'+n);if(!el||!pane)return;
+  const btn=pane.querySelector('.send');
+  if(btn)btn.disabled=!!(S&&S.sent);
+  if(!S||!S.fb){el.hidden=true;return;}
+  el.className='fb '+S.fb.cls;el.textContent=tr(S.fb.key,S.fb.args);el.hidden=false;
+}
+function sendTab(n){
+  const S=SEND[n],arr=TAB[n];if(!S||!arr||S.sent)return;
+  const miss=[];arr.forEach((ex,i)=>{if(!ex.checked)miss.push(i+1);});
+  if(miss.length&&!S.warned){S.warned=true;S.fb={cls:'warn',key:'send_missing',args:[miss.join(', ')]};showSendFb(n);return;}
+  if(!S.rows){
+    S.rows=true;
+    arr.forEach(ex=>{ex.locked=true;track('entrega',ex.checked?ex.result:'sin responder',ex.answer,ex);refreshCard(ex);});
+  }
+  S.fb={cls:'q',key:'s_sending'};showSendFb(n);
+  Promise.resolve(flush()).then(()=>{
+    if(!CONFIG.ENDPOINT){S.sent=true;S.fb={cls:'warn',key:'send_practice'};}
+    else if(!queue.length&&syncState!=='rej'&&syncState!=='fail'){S.sent=true;S.fb={cls:'ok',key:'send_ok'};}
+    else S.fb={cls:'bad',key:'send_fail'};
+    showSendFb(n);
+  });
+}
+/* ----- arrastrar y soltar ----- */
+function balRect(ex){return ex.el.querySelector('.bal').getBoundingClientRect();}
+function sideAt(ex,cx,cy){
+  const r=balRect(ex);
+  if(!r||!r.width||cx<r.left||cx>r.right||cy<r.top||cy>r.bottom)return null;
+  return(cx-r.left)<r.width/2?'L':'R';
+}
+function setZone(ex,side){
+  const both=(side==='B'),zl=ex.el.querySelector('.dzL'),zr=ex.el.querySelector('.dzR');
+  if(!zl||!zr)return;
+  zl.style.display=(both||side==='L')?'block':'none';
+  zr.style.display=(both||side==='R')?'block':'none';
+}
+function makeGhost(ex,k,val){
+  const sz=itemSize({k,val},1),d=document.createElement('div');
+  d.className='ghostobj';
+  d.innerHTML='<svg viewBox="0 0 '+sz[0]+' '+sz[1]+'" width="'+Math.round(sz[0]*1.4)+'" height="'+Math.round(sz[1]*1.4)+'">'+itemMarkup({k,val},0,0,sz[0],sz[1],labelOf(ex),'')+'</svg>';
+  document.body.appendChild(d);
+  return d;
+}
+function moveGhosts(e){
+  if(!drag)return;
+  drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+  if(drag.ghost2){
+    const r=balRect(drag.ex);
+    const inside=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+    drag.ghost2.style.left=(2*(r.left+r.width/2)-e.clientX)+'px';
+    drag.ghost2.style.top=e.clientY+'px';
+    drag.ghost2.style.display=(drag.from||inside)?'block':'none';
+  }
+}
+function endDragListeners(){
+  window.removeEventListener('pointermove',onDragMove);
+  window.removeEventListener('pointerup',onDragUp);
+  window.removeEventListener('pointercancel',onDragCancel);
+  window.removeEventListener('keydown',onDragKey);
+  document.body.classList.remove('dragging');
+}
+function startDrag(e,ex,k,val,from){
+  if(drag||!student||ex.locked||(ex.mode!==2&&ex.mode!==3))return;
+  if(e.button!==undefined&&e.button!==0)return;
+  if(e.preventDefault)e.preventDefault();
+  try{if(e.target&&e.target.releasePointerCapture&&e.pointerId!==undefined)e.target.releasePointerCapture(e.pointerId);}catch(_){}
+  drag={ex,k,val:+val||1,from,sx:e.clientX,sy:e.clientY,started:false,ghost:null,ghost2:null};
+  window.addEventListener('pointermove',onDragMove);
+  window.addEventListener('pointerup',onDragUp);
+  window.addEventListener('pointercancel',onDragCancel);
+  window.addEventListener('keydown',onDragKey);
+}
+function onDragMove(e){
+  if(!drag)return;
+  const ex=drag.ex;
+  if(!drag.started){
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<5)return;
+    drag.started=true;drag.ghost=makeGhost(ex,drag.k,drag.val);
+    if(ex.mode===3)drag.ghost2=makeGhost(ex,drag.k,drag.val);
+    document.body.classList.add('dragging');
+    clearFb(ex);
+    if(ex.mode===2&&drag.from){tryRemove(ex.built[drag.from],drag.k,drag.val);render(ex);}
+    if(ex.mode===3&&drag.from){ex.dimK={k:drag.k,val:drag.val};draw(ex);}
+  }
+  moveGhosts(e);
+  const sd=sideAt(ex,e.clientX,e.clientY);
+  setZone(ex,ex.mode===3?(sd&&!drag.from?'B':null):sd);
+}
+function cleanDrag(d){
+  if(d.ghost)d.ghost.remove();if(d.ghost2)d.ghost2.remove();
+  setZone(d.ex,null);d.ex.dimK=null;
+}
+function onDragUp(e){
+  if(!drag)return;
+  const d=drag,ex=d.ex;drag=null;endDragListeners();
+  if(!d.started){
+    if(ex.mode===3)doOp(ex,d.k,d.val,d.from?'-':'+');
+    else if(d.from){tryRemove(ex.built[d.from],d.k,d.val);clearFb(ex);render(ex);}
+    else setFb(ex,'q',()=>tr('drag_hint'));
+    return;
+  }
+  cleanDrag(d);
+  const side=sideAt(ex,e.clientX,e.clientY);
+  if(ex.mode===3){
+    draw(ex);
+    if(d.from){if(!side)doOp(ex,d.k,d.val,'-');}
+    else if(side)doOp(ex,d.k,d.val,'+');
+    return;
+  }
+  if(side){
+    const r=tryAdd(ex.built[side],d.k,d.val);
+    if(!r.ok){if(d.from)tryAdd(ex.built[d.from],d.k,d.val);render(ex);setFb(ex,'warn',()=>tr(r.msg));return;}
+    clearFb(ex);render(ex);
+    if(r.note)setFb(ex,'q',()=>tr('note'));
+    return;
+  }
+  clearFb(ex);render(ex);
+}
+function onDragCancel(){
+  if(!drag)return;
+  const d=drag,ex=d.ex;drag=null;endDragListeners();
+  cleanDrag(d);
+  if(ex.mode===2&&d.started&&d.from)tryAdd(ex.built[d.from],d.k,d.val);
+  render(ex);
+}
+function onDragKey(e){if(e.key==='Escape')onDragCancel();}
+/* ----- eventos ----- */
+function exOf(node){const c=node&&node.closest?node.closest('.ex'):null;return c?EX[c.dataset.id]:null;}
+function retoOf(node){const c=node&&node.closest?node.closest('.reto'):null;return c?+c.dataset.r:null;}
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button.tab');if(!b)return;
+  setTab(+b.id.split('_')[1]);
+});
+$('app').addEventListener('click',e=>{
+  const b=e.target.closest?e.target.closest('button'):null;if(!b)return;
+  const wit=b.closest('.wbit');
+  if(wit){if(b.classList.contains('wbsend'))wbDo(wit);return;}
+  if(b.classList.contains('send')){sendTab(+b.dataset.tab);return;}
+  if(b.classList.contains('sendr')){sendReto(+b.dataset.r);return;}
+  if(b.classList.contains('rchk1')){rChkEq(retoOf(b));return;}
+  if(b.classList.contains('rchk2')){rChkNum(retoOf(b));return;}
+  if(b.classList.contains('fnew')){newFree();return;}
+  const ex=exOf(b);if(!ex)return;
+  if(b.classList.contains('psend')){sendProb(ex);return;}
+  if(b.classList.contains('chk'))(ex.mode===1?check1:check2)(ex);
+  else if(b.classList.contains('clr')){if(!ex.locked){ex.built={L:{x:0,c:0},R:{x:0,c:0}};clearFb(ex);render(ex);}}
+  else if(b.classList.contains('undo'))undo(ex);
+  else if(b.classList.contains('reset'))resetSteps(ex);
+  else if(b.classList.contains('vchk'))verifyAns(ex);
+  else if(b.classList.contains('wchk'))checkStep(ex);
+  else if(b.classList.contains('wundo'))undoStep(ex);
+  else if(b.classList.contains('wreset'))resetWrite(ex);
+});
+function eqPreview(inp){
+  const row=inp.closest('.row'),host=row&&(row.querySelector('.eqprev')||(row.nextElementSibling&&row.nextElementSibling.classList.contains('eqprev')?row.nextElementSibling:null));
+  if(host)host.innerHTML=inp.value.trim()?mathHTML(inp.value):'';
+}
+$('app').addEventListener('input',e=>{
+  const t=e.target;if(!t||!t.classList)return;
+  if(t.classList.contains('wbin')){const w=t.closest('.wbit');if(w){const k=wbKey(+w.dataset.s,+w.dataset.i);(WBS[k]||(WBS[k]={})).v=t.value;wbSave();}return;}
+  if(t.classList.contains('eqin'))eqPreview(t);
+  if(t.classList.contains('nsel')){
+    const ex=exOf(t);if(!ex)return;
+    const k=t.dataset.t,v=Math.max(1,Math.min(99,Math.round(+t.value||1)));
+    ex.W[k]=v;updateTok(ex,k);draw(ex);return;
+  }
+  if(t.classList.contains('rq3')){const n=retoOf(t);if(n)RETO[n].txt=t.value;}
+});
+$('app').addEventListener('change',e=>{
+  const t=e.target;if(!t||!t.classList)return;
+  if(t.classList.contains('fmode')){FREE.mode=+t.value||1;ssSet('bal_free',JSON.stringify(FREE));newFree();}
+  else if(t.classList.contains('flvl')){FREE.lvl=+t.value||1;ssSet('bal_free',JSON.stringify(FREE));newFree();}
+  else if(t.classList.contains('fsol')){FREE.sol=SOLS.indexOf(t.value)>=0?t.value:'mix';ssSet('bal_free',JSON.stringify(FREE));newFree();}
+});
+$('app').addEventListener('pointerdown',e=>{
+  const t=e.target;if(!t||!t.closest)return;
+  const ex=exOf(t);if(!ex)return;
+  if(t.classList&&t.classList.contains('nsel'))return;
+  const it=t.closest('.item');
+  if(it&&it.closest('.bal')){startDrag(e,ex,it.dataset.t,it.dataset.v,it.dataset.s);return;}
+  const tk=t.closest('.tok');
+  if(tk)startDrag(e,ex,tk.dataset.t,tk.dataset.v,null);
+});
+$('app').addEventListener('keydown',e=>{
+  const t=e.target;if(!t||!t.classList)return;
+  if(e.key==='Enter'&&t.classList.contains('wbin')){e.preventDefault();wbDo(t.closest('.wbit'));return;}
+  if(e.key==='Enter'&&(t.classList.contains('rq1')||t.classList.contains('rq2'))){
+    e.preventDefault();const n=retoOf(t);
+    if(t.classList.contains('rq1'))rChkEq(n);else rChkNum(n);
+    return;
+  }
+  const ex=exOf(t);if(!ex)return;
+  if(e.key==='Enter'&&t.classList.contains('pin')){e.preventDefault();sendProb(ex);return;}
+  if(e.key==='Enter'){
+    if(t.classList.contains('ans'))check1(ex);
+    else if(t.classList.contains('vin'))verifyAns(ex);
+    else if(t.classList.contains('wans')){e.preventDefault();checkStep(ex);}
+  }
+  if(e.key==='Enter'&&t.classList.contains('nsel')){e.preventDefault();return;}
+  if((e.key==='Enter'||e.key===' ')&&t.classList.contains('tok')&&ex.mode===3&&!ex.locked){
+    e.preventDefault();doOp(ex,t.dataset.t,+t.dataset.v||1,'+');
+  }
+});
+$('lgForm').addEventListener('submit',doLogin);
+$('logout').addEventListener('click',doLogout);
+$('goEs').addEventListener('click',()=>pickLang('es'));
+$('goEu').addEventListener('click',()=>pickLang('eu'));
+$('langBtn').addEventListener('click',()=>setLang(L==='es'?'eu':'es'));
+$('retry').addEventListener('click',()=>{syncState='idle';flush();});
+$('pdfBtn').addEventListener('click',pdfOpen);
+$('lgGrp').addEventListener('change',fillAlum);
+window.addEventListener('pagehide',()=>{
+  if(CONFIG.ENDPOINT&&queue.length&&typeof navigator!=='undefined'&&navigator.sendBeacon){
+    try{navigator.sendBeacon(CONFIG.ENDPOINT,new Blob([JSON.stringify({token:CONFIG.TOKEN,rows:queue.slice(0,50)})],{type:'text/plain;charset=UTF-8'}));}catch(e){}
+  }
+});
+/* ================= GENERADOR DE PROBLEMAS (practica libre) ================= */
+function fmtEur(v){return (Math.round(v*100)/100).toString().replace('.',',');}
+const PROBE=[
+ function(r){const x=ri(r,18,60),d=ri(r,2,9),T=4*x-d;
+  return{a:[x],s:'[4x \u2212 '+d+' = '+T+'] \u2192 x = '+x,
+   q:{es:'En una excursi\u00f3n viajan 4 autobuses iguales y quedan '+d+' plazas libres. En total van '+T+' personas. \u00bfCu\u00e1ntas plazas tiene cada autob\u00fas?',
+      eu:'Txango batean 4 autobus berdin doaz eta '+d+' plaza libre gelditzen dira. Guztira '+T+' pertsona doaz. Zenbat plaza ditu autobus bakoitzak?'}};},
+ function(r){const x=ri(r,3,25),d=ri(r,2,15),T=2*x+d;
+  return{a:[x,x+d],s:'[x + (x+'+d+') = '+T+'] \u2192 '+x+' y '+(x+d),
+   q:{es:'Dos amigas tienen '+T+' \u20ac entre las dos. Una tiene '+d+' \u20ac m\u00e1s que la otra. \u00bfCu\u00e1nto tiene cada una?',
+      eu:'Bi lagunek '+T+' \u20ac dituzte bien artean. Batek besteak baino '+d+' \u20ac gehiago du. Zenbat du bakoitzak?'}};},
+ function(r){const x=ri(r,4,30),k=ri(r,2,5),T=(k+1)*x;
+  return{a:[x,k*x],s:'[x + '+k+'x = '+T+'] \u2192 '+x+' y '+(k*x),
+   q:{es:'Se reparten '+T+' cromos entre dos hermanos. El mayor recibe '+(k===2?'el doble':k===3?'el triple':k+' veces m\u00e1s')+' que el peque\u00f1o. \u00bfCu\u00e1ntos recibe cada uno?',
+      eu:'Bi anai-arreben artean '+T+' kromo banatzen dira. Nagusiak txikiak baino '+(k===2?'bikoitza':k===3?'hirukoitza':k+' halako')+' jasotzen du. Zenbat jasotzen du bakoitzak?'}};},
+ function(r){const x=ri(r,5,40),b=ri(r,3,20),T=3*x+b;
+  return{a:[x],s:'[3x + '+b+' = '+T+'] \u2192 x = '+x,
+   q:{es:'El triple de un n\u00famero m\u00e1s '+b+' da '+T+'. \u00bfQu\u00e9 n\u00famero es?',
+      eu:'Zenbaki baten hirukoitza '+b+' gehituta '+T+' ematen du. Zein da zenbakia?'}};},
+ function(r){const w=ri(r,4,20),d=ri(r,2,10),P=2*(2*w+d);
+  return{a:[w,w+d],s:'[2(x + x+'+d+') = '+P+'] \u2192 '+w+' y '+(w+d),
+   q:{es:'Un rect\u00e1ngulo tiene el largo '+d+' cm mayor que el ancho y su per\u00edmetro es '+P+' cm. \u00bfCu\u00e1nto miden sus lados?',
+      eu:'Laukizuzen baten luzera zabalera baino '+d+' cm handiagoa da eta perimetroa '+P+' cm. Zenbat dira aldeak?'}};},
+ function(r){const x=ri(r,20,60),S=3*x+3;
+  return{a:[x,x+1,x+2],s:'[x + (x+1) + (x+2) = '+S+'] \u2192 '+x+', '+(x+1)+', '+(x+2),
+   q:{es:'Tres n\u00fameros consecutivos suman '+S+'. \u00bfQu\u00e9 n\u00fameros son?',
+      eu:'Hiru zenbaki jarraituren batura '+S+' da. Zeintzuk dira?'}};},
+ function(r){const p=ri(r,2,9),n=ri(r,3,9),T=p*n+ri(r,2,15),b=T-p*n;
+  return{a:[p],s:'['+n+'x + '+b+' = '+T+'] \u2192 x = '+p,
+   q:{es:'Compras '+n+' bol\u00edgrafos iguales y un cuaderno de '+b+' \u20ac, y pagas '+T+' \u20ac. \u00bfCu\u00e1nto cuesta cada bol\u00edgrafo?',
+      eu:''+n+' boligrafo berdin eta '+b+' \u20ac-ko koaderno bat erosi, eta '+T+' \u20ac ordaindu duzu. Zenbat balio du boligrafo bakoitzak?'}};}
+];
+const PROBC=[
+ function(r){const n=ri(r,3,5),b=ri(r,8,25),x=n*ri(r,4,15),rest=x-x/n-b;
+  return{a:[x],s:'[x \u2212 x/'+n+' \u2212 '+b+' = '+rest+'] \u2192 x = '+x,
+   q:{es:'Gastas la '+(n===3?'tercera':n===4?'cuarta':'quinta')+' parte de tu dinero en un juego y luego '+b+' \u20ac en una camiseta. Te quedan '+rest+' \u20ac. \u00bfCu\u00e1nto ten\u00edas?',
+      eu:'Zure diruaren '+(n===3?'herena':n===4?'laurdena':'bostena')+' joko batean gastatzen duzu eta gero '+b+' \u20ac kamiseta batean. '+rest+' \u20ac gelditzen zaizkizu. Zenbat zenuen?'}};},
+ function(r){const x=ri(r,4,12),d=ri(r,2,8),T=5*x-d;
+  return{a:[x,2*x,2*x-d],s:'[x + 2x + (2x\u2212'+d+') = '+T+'] \u2192 '+x+', '+(2*x)+', '+(2*x-d),
+   q:{es:'Tres personas trabajan '+T+' horas en total. La segunda hace el doble que la primera y la tercera '+d+' horas menos que la segunda. \u00bfCu\u00e1ntas horas hace cada una?',
+      eu:'Hiru lagunek guztira '+T+' ordu lan egiten dute. Bigarrenak lehenaren bikoitza eta hirugarrenak bigarrenak baino '+d+' ordu gutxiago. Zenbat ordu bakoitzak?'}};},
+ function(r){
+  let n1=10,n2=10,p1=2.5,x=5,pm=3.75;
+  for(let k=0;k<200;k++){
+    const t=[[10,10],[12,8],[15,5],[16,4],[10,5],[8,12],[6,4],[12,4]][ri(r,0,7)];
+    n1=t[0];n2=t[1];p1=ri(r,20,34)/10;x=ri(r,38,72)/10;
+    pm=(n1*p1+n2*x)/(n1+n2);
+    if(Math.abs(pm*100-Math.round(pm*100))<1e-9){pm=Math.round(pm*100)/100;break;}
+  }
+  return{a:[x],s:'['+n1+'\u00b7'+fmtEur(p1)+' + '+n2+'x = '+(n1+n2)+'\u00b7'+fmtEur(pm)+'] \u2192 x = '+fmtEur(x)+' \u20ac/L',
+   q:{es:'Se mezclan '+n1+' L de aceite A, a '+fmtEur(p1)+' \u20ac/L, con '+n2+' L de aceite B. La mezcla sale a '+fmtEur(pm)+' \u20ac/L. \u00bfCu\u00e1nto cuesta el litro de aceite B?',
+      eu:''+n1+' L A olio, '+fmtEur(p1)+' \u20ac/L-an, '+n2+' L B oliorekin nahasten dira. Nahastea '+fmtEur(pm)+' \u20ac/L da. Zenbat balio du B olioaren litroak?'}};},
+ function(r){const p=[10,20,25,50][ri(r,0,3)],x=ri(r,10,60),T=x+x*(1+p/100);
+  return{a:[x,x*(1+p/100)],s:'[x + '+fmtEur(1+p/100)+'x = '+fmtEur(T)+'] \u2192 '+fmtEur(x)+' \u20ac y '+fmtEur(x*(1+p/100))+' \u20ac',
+   q:{es:'El producto A es un '+p+' % m\u00e1s caro que el B. Juntos cuestan '+fmtEur(T)+' \u20ac. \u00bfCu\u00e1nto cuesta cada uno?',
+      eu:'A produktua B baino %'+p+' garestiagoa da. Biek batera '+fmtEur(T)+' \u20ac balio dute. Zenbat balio du bakoitzak?'}};},
+ function(r){const v1=ri(r,6,10)*10,v2=ri(r,8,12)*10,t=ri(r,2,5),D=(v1+v2)*t;
+  return{a:[t],s:'['+(v1+v2)+'t = '+D+'] \u2192 t = '+t+' h',
+   q:{es:'Dos trenes salen a la vez de dos ciudades separadas '+D+' km, uno hacia el otro, a '+v1+' km/h y '+v2+' km/h. \u00bfAl cabo de cu\u00e1ntas horas se encuentran?',
+      eu:'Bi tren '+D+' km-ra dauden bi hiritik aldi berean abiatzen dira, elkarren aurka, '+v1+' km/h eta '+v2+' km/h. Zenbat orduren buruan topatuko dira?'}};},
+ function(r){const k=ri(r,2,4),n=ri(r,3,8),h=ri(r,8,14),m=k*(h+n)-n;
+  return{a:[h],s:'[('+m+'+'+n+') = '+k+'(x+'+n+')] \u2192 x = '+h+' a\u00f1os',
+   q:{es:'Dentro de '+n+' a\u00f1os, la edad de una madre ser\u00e1 '+(k===2?'el doble':k===3?'el triple':'el cu\u00e1druple')+' que la de su hijo. Hoy la madre tiene '+m+' a\u00f1os. \u00bfCu\u00e1ntos a\u00f1os tiene el hijo?',
+      eu:''+n+' urte barru, ama baten adina bere semearena baino '+(k===2?'bikoitza':k===3?'hirukoitza':'laukoitza')+' izango da. Gaur amak '+m+' urte ditu. Zenbat urte ditu semeak?'}};},
+ function(r){const x=ri(r,6,20),a=ri(r,2,4),b=ri(r,2,6),d2=ri(r,1,5),T2=a*x+b*(x+d2);
+  return{a:[x,x+d2],s:'['+a+'x + '+b+'(x+'+d2+') = '+T2+'] \u2192 '+x+' y '+(x+d2),
+   q:{es:'En una tienda, '+a+' libretas y '+b+' carpetas cuestan '+T2+' \u20ac. Cada carpeta cuesta '+d2+' \u20ac m\u00e1s que cada libreta. \u00bfCu\u00e1nto cuesta cada cosa?',
+      eu:'Denda batean, '+a+' koaderno eta '+b+' karpeta '+T2+' \u20ac balio dute. Karpeta bakoitzak koaderno bakoitzak baino '+d2+' \u20ac gehiago balio du. Zenbat balio du bakoitzak?'}};}
+];
+function genProb(kind,seed){
+  const r=rng(seed*7717+(kind==='c'?91:13));
+  const arr=kind==='c'?PROBC:PROBE;
+  return arr[Math.floor(r()*arr.length)%arr.length](r);
+}
+/* ================= REGISTRO DE RESPUESTAS + PDF ================= */
+let ANS=[];
+function ansLoad(){try{ANS=JSON.parse(ssGet('bal_ans')||'[]')||[];if(!Array.isArray(ANS))ANS=[];}catch(e){ANS=[];}}
+function ansSave(){ssSet('bal_ans',JSON.stringify(ANS.slice(-400)));}
+function logAns(tabKey,q,a,res,sol){
+  ANS.push({t:tabKey,q:String(q||''),a:String(a==null?'':a),r:res||'',s:String(sol||''),d:new Date().toISOString()});
+  ansSave();
+  const btn=$('pdfBtn');if(btn)btn.hidden=!student;
+}
+function resWord(r){return r==='ok'?tr('pdf_ok'):r==='eq'?tr('pdf_eq'):r==='bad'?tr('pdf_bad'):'';}
+function resIcon(r){return r==='ok'?'\u2714':r==='eq'?'\u2248':r==='bad'?'\u2718':'\u2014';}
+function reportBodyHTML(){
+  const g={};ANS.forEach(x=>{(g[x.t]||(g[x.t]=[])).push(x);});
+  const order=TABDEF.map(t=>t.kind==='reto'?('t_r'+t.reto):t.key);
+  const secs=order.filter(kk=>g[kk]&&g[kk].length);
+  if(!secs.length)return'<p class="hint">'+tr('pdf_empty')+'</p>';
+  return secs.map(kk=>{
+    const rows=g[kk].map(x=>'<tr><td>'+esc(x.q)+'</td><td><b>'+(x.a&&x.a.trim()?esc(x.a):'<i>'+tr('pdf_none')+'</i>')+
+      '</b></td><td>'+resIcon(x.r)+' '+resWord(x.r)+(x.s?'<br><span class="sol">'+esc(x.s)+'</span>':'')+'</td></tr>').join('');
+    return '<h2>'+esc(tr(kk))+'</h2><table><thead><tr><th style="width:44%">'+tr('pdf_q')+
+      '</th><th style="width:26%">'+tr('pdf_a')+'</th><th style="width:30%">'+tr('pdf_r')+'</th></tr></thead><tbody>'+rows+'</tbody></table>';
+  }).join('');
+}
+function reportStats(){
+  let ok=0,tot=0;ANS.forEach(x=>{if(x.r==='ok'||x.r==='bad'||x.r==='eq'){tot++;if(x.r==='ok')ok++;}});
+  return{ok,tot};
+}
+function reportFullHTML(forPrint){
+  const d=new Date(),dd=('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear()+
+    ' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);
+  const st=reportStats();
+  return '<!DOCTYPE html><html lang="'+(L==='eu'?'eu':'es')+'"><head><meta charset="utf-8"><title>'+tr('pdf_title')+'</title><style>'+
+   'body{font-family:system-ui,Arial,sans-serif;color:#3b3b3d;margin:26px;font-size:12pt;line-height:1.45}'+
+   'h1{font-size:17pt;margin:0 0 3px;border-bottom:4px solid #00a083;padding-bottom:5px}'+
+   'h2{font-size:13pt;margin:18px 0 5px;color:#00a083;page-break-after:avoid}'+
+   '.meta{font-size:10.5pt;color:#5a5a5c;margin-bottom:6px}'+
+   'table{width:100%;border-collapse:collapse;margin-bottom:6px;font-size:10.5pt}'+
+   'th{background:#dff3f6;text-align:left;border:1px solid #cfdcdc;padding:5px}'+
+   'td{border:1px solid #cfdcdc;padding:5px;vertical-align:top}'+
+   'tr{page-break-inside:avoid}.sol{color:#5a5a5c;font-size:9.5pt}'+
+   '.hint{background:#f2f7d9;border:1px solid #afcb37;border-radius:7px;padding:8px 12px}'+
+   '@media print{.noprint{display:none}}</style></head><body>'+
+   '<h1>'+tr('pdf_title')+'</h1><div class="meta"><b>'+esc(student.ap+', '+student.nom)+'</b> \u00b7 '+esc(student.grp)+
+   ' \u00b7 '+esc(student.mail)+' \u00b7 '+tr('pdf_date')+': '+dd+' \u00b7 '+tr('wb_prog',[st.ok,st.tot])+'</div>'+
+   (forPrint?'<p class="hint noprint">'+tr('pdf_hint')+'</p>':'')+
+   reportBodyHTML()+'</body></html>';
+}
+function pdfOpen(){
+  if(!student)return;
+  const w=window.open('','_blank');
+  if(!w){alert(tr('pdf_hint').replace(/<[^>]+>/g,''));return;}
+  w.document.write(reportFullHTML(true).replace('</body>','<script>setTimeout(function(){window.print();},350);<\/script></body>'));
+  w.document.close();
+  track('pdf','\u2014',ANS.length+' respuestas',null);
+}
+/* ================= PALABRAS -> ECUACIONES ================= */
+let WBS={};
+function tr0(o){return typeof o==='string'?o:(o?(o[L]||o.es||''):'');}
+function wbKey(si,ii){return si+'-'+ii;}
+function wbSave(){ssSet('bal_wb',JSON.stringify(WBS));}
+function wbLoad(){try{WBS=JSON.parse(ssGet('bal_wb')||'{}')||{};}catch(e){WBS={};}}
+function wbNums(s){
+  let t=String(s||'').replace(/[\u2212\u2013\u2014]/g,'-').replace(/[\u2248~]/g,' ').replace(/(\d)[.,](\d)/g,'$1.$2');
+  const out=[],re=/\u00b1?\s*-?\d+(?:\.\d+)?(?:\s*\/\s*-?\d+(?:\.\d+)?)?/g;let m;
+  while((m=re.exec(t))){
+    let x=m[0].replace(/\s+/g,''),pm=false;
+    if(x[0]==='\u00b1'){pm=true;x=x.slice(1);}
+    let v;
+    if(x.indexOf('/')>0){const p=x.split('/');v=parseFloat(p[0])/parseFloat(p[1]);}else v=parseFloat(x);
+    if(!isFinite(v))continue;
+    out.push(v);if(pm)out.push(-v);
+  }
+  return out;
+}
+function wbHasAll(raw,a){
+  if(!a||!a.length)return false;
+  const got=wbNums(raw);
+  return a.every(v=>got.some(g=>Math.abs(g-v)<=Math.max(0.011,Math.abs(v)*0.004)));
+}
+function wbNone(s){return /ez dago|ez du|soluziorik|ezinezko|ez da posible|no hay|no tiene|sin soluci|ninguna|imposible|no existe|nunca|inoiz/i.test(String(s||''));}
+function wbSolTxt(it){
+  if(it.s)return tr0(it.s);
+  if(it.none)return tr('wb_none');
+  return 'x = '+it.a.map(v=>numSigned(v)).join(' ; ');
+}
+function wbItemHTML(si,ii,it){
+  const q=it.eq?('<span class="eqbig">'+mathHTML(it.eq)+'</span>'):tr0(it.q);
+  return '<div class="wbit" data-s="'+si+'" data-i="'+ii+'"><div class="wbq"><b>'+it.n+'.</b> '+q+'</div>'+
+   '<div class="row"><input type="text" class="wbin" autocomplete="off" aria-label="'+it.n+'" placeholder="'+tr(it.none?'wb_phn':'wb_ph')+'">'+
+   '<button type="button" class="wbsend">'+tr('wb_send')+'</button></div>'+
+   '<div class="fb wbfb" hidden aria-live="polite"></div></div>';
+}
+function wbPaneHTML(t){
+  let h='<div class="card">'+head(t)+'<div class="mission fb q" style="margin:0 0 4px">'+tr('m_wb')+'</div><div class="fb warn">'+tr('wb_tip')+'</div></div>';
+  WB.forEach((sec,si)=>{
+    h+='<section class="card wbsec" data-s="'+si+'"><h3 class="exn">'+tr0(sec.t)+' <span class="goal wbprog"></span></h3>'+
+       (sec.d?'<div class="fb q">'+tr0(sec.d)+'</div>':'')+sec.it.map((it,ii)=>wbItemHTML(si,ii,it)).join('')+'</section>';
+  });
+  return h;
+}
+function wbShow(el){
+  const si=+el.dataset.s,ii=+el.dataset.i,st=WBS[wbKey(si,ii)],fb=el.querySelector('.wbfb');
+  const inp=el.querySelector('.wbin'),btn=el.querySelector('.wbsend');
+  const sent=!!(st&&st.sent);
+  if(inp)inp.disabled=sent;
+  if(btn)btn.disabled=sent;
+  el.classList.toggle('sent',sent);
+  if(!st||!st.fb){fb.hidden=true;fb.innerHTML='';return;}
+  const it=WB[si].it[ii];
+  fb.className='fb wbfb '+st.fb.cls;
+  fb.innerHTML=tr(st.fb.k)+(st.fb.sol?'<div style="margin-top:4px"><b>'+tr('wb_sol')+'</b> '+wbSolTxt(it)+'</div>':'');
+  fb.hidden=false;
+}
+function wbProg(){
+  WB.forEach((sec,si)=>{
+    const el=document.querySelector('#pane9 .wbsec[data-s="'+si+'"] .wbprog');
+    if(!el)return;
+    let n=0;sec.it.forEach((_,ii)=>{const st=WBS[wbKey(si,ii)];if(st&&st.ok)n++;});
+    el.textContent=tr('wb_prog',[n,sec.it.length]);
+  });
+}
+function wbRender(){
+  document.querySelectorAll('#pane9 .wbit').forEach(el=>{
+    const st=WBS[wbKey(+el.dataset.s,+el.dataset.i)];
+    if(st&&st.v!==undefined)el.querySelector('.wbin').value=st.v;
+    wbShow(el);
+  });
+  wbProg();
+}
+function wbDo(el){
+  const si=+el.dataset.s,ii=+el.dataset.i,it=WB[si].it[ii],k=wbKey(si,ii);
+  const st=WBS[k]||(WBS[k]={});
+  if(st.sent){wbShow(el);return;}
+  const raw=el.querySelector('.wbin').value;
+  st.v=raw;
+  if(!raw.trim()){st.fb={cls:'warn',k:'wb_empty',sol:false};wbSave();wbShow(el);return;}
+  const ok=it.none?(wbNone(raw)||wbHasAll(raw,it.a)):wbHasAll(raw,it.a);
+  st.ok=ok;st.sent=true;
+  st.fb={cls:ok?'ok':'bad',k:ok?'wb_ok':'wb_bad',sol:true};
+  track('palabras-ecuaciones',ok?'correcto':'incorrecto',it.n+': '+raw,null);
+  logAns('t_wb',it.n+'. '+(it.eq?it.eq:tr0(it.q)),raw,ok?'ok':'bad',wbSolTxt(it));
+  wbSave();wbShow(el);wbProg();
+}
+/* ---- datos: 3 problemas de primer grado (pesta\u00f1a 8) ---- */
+const WB=[
+{t:{es:'Problemas sencillos',eu:'Problema errazak'},d:{es:'Llama x a la cantidad que no conoces, escribe la ecuaci\u00f3n de primer grado, res\u00faelvela y escribe aqu\u00ed el resultado.',eu:'Deitu x ez dakizun kopuruari, idatzi lehen mailako ekuazioa, ebatzi eta idatzi hemen emaitza.'},it:[
+{n:'P1',q:{es:'En una excursi\u00f3n de 3.\u00ba hay 4 autobuses iguales y 2 plazas vac\u00edas. En total viajan 218 personas. \u00bfCu\u00e1ntas plazas tiene cada autob\u00fas?',eu:'3. mailako txango batean 4 autobus berdin daude eta 2 plaza hutsik. Guztira 218 pertsona doaz. Zenbat plaza ditu autobus bakoitzak?'},a:[55],s:'55 plazas   [4x \u2212 2 = 218]'},
+{n:'P2',q:{es:'Una camiseta cuesta 7 \u20ac menos que una sudadera. Compras 3 camisetas y 1 sudadera y pagas 59 \u20ac. \u00bfCu\u00e1nto cuesta cada prenda?',eu:'Kamiseta batek jertse batek baino 7 \u20ac gutxiago balio du. 3 kamiseta eta jertse 1 erosi eta 59 \u20ac ordaindu duzu. Zenbat balio du jantzi bakoitzak?'},a:[13,20],s:'Camiseta 13 \u20ac \u00b7 sudadera 20 \u20ac   [3x + (x+7) = 59]'}]},
+{t:{es:'Problema complejo',eu:'Problema konplexua'},d:{es:'Ojo: aqu\u00ed hay que leer con cuidado y plantear la ecuaci\u00f3n paso a paso.',eu:'Kontuz: hemen arretaz irakurri eta ekuazioa urratsez urrats planteatu behar da.'},it:[
+{n:'P3',q:{es:'Un dep\u00f3sito est\u00e1 lleno. Por la ma\u00f1ana se gasta la mitad del agua; por la tarde, la tercera parte de lo que quedaba, y despu\u00e9s se a\u00f1aden 30 litros. Al final hay 230 litros. \u00bfCu\u00e1ntos litros ten\u00eda el dep\u00f3sito?',eu:'Biltegi bat beteta dago. Goizean uraren erdia gastatzen da; arratsaldean, gelditzen zenaren herena, eta gero 30 litro gehitzen dira. Azkenean 230 litro daude. Zenbat litro zituen biltegiak?'},a:[600],s:'600 litros   [x/2 \u2212 (1/3)(x/2) + 30 = 230 \u2192 x/3 = 200]'}]}
+];
+/* ----- arranque ----- */
+L=(lsGet('bal_lang')==='eu')?'eu':'es';
+loadQueue();
+wbLoad();
+ansLoad();
+
+try{const s=JSON.parse(ssGet('bal_student')||'null');if(s&&s.mail&&s.ap&&s.nom&&s.grp){student=s;started=true;}}catch(e){}
+applyI18n();showApp();
+if(CONFIG.ENDPOINT&&queue.length){ensureTimer();flush();}
+
+
+/* ---- modo libre: ajustes finales ---- */
+try{
+  freeToolVis=function(){
+    try{
+      var p=document.getElementById('pane8');if(!p)return;
+      ['.flvl','.fsol'].forEach(function(sel){
+        var el=p.querySelector(sel);
+        if(el&&el.parentElement)el.parentElement.style.display='none';
+      });
+    }catch(e){}
+  };
+  updateSync=function(){
+    try{
+      var rt=document.getElementById('retry');if(rt)rt.hidden=true;
+      var txt=document.getElementById('syncTxt');if(txt)txt.textContent='';
+      var bar=document.getElementById('syncbar');if(bar)bar.hidden=true;
+    }catch(e){}
+  };
+  if(typeof I18N!=='undefined'){
+    if(I18N.es)I18N.es.s6='elige la actividad y pulsa Nuevo ejercicio';
+    if(I18N.eu)I18N.eu.s6='aukeratu jarduera eta sakatu Ariketa berria';
+  }
+  var st=document.createElement('style');
+  st.textContent='#login,#syncbar,#who,#logout,.send,.sendr,.sendbox{display:none!important}';
+  document.head.appendChild(st);
+  /* red de seguridad: si no hay sesion, mostrar siempre la portada */
+  if(!student){started=false;try{ssSet('bal_started',null);}catch(e){}
+    var lnd=document.getElementById('landing');if(lnd)lnd.hidden=false;
+    var hd=document.getElementById('hdr');if(hd)hd.hidden=true;
+  }
+  freeToolVis();updateSync();
+}catch(e){}
+</script>
+</body>
+</html>
